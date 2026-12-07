@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>poppi media plan | Vaibhav Tiwari</title>
+<meta name="claude:search" content="An interactive walkthrough of a student media plan to launch a low-sugar soda in France. Visitors step through ten presentation slides with arrows while a soda can flips flavours and a panel below explains each slide, with a budget donut, persona tabs, a positioning map and KPI counters. Bright pink, rounded type, bold outlined cards, like a pitch deck turned portfolio case study.">
+<meta name="description" content="An integrated media plan to launch poppi soda in France: audience, positioning, big idea, channels, budget, creative and KPIs. emlyon IMC group project.">
+<meta property="og:title" content="make it popp! | a media plan to launch poppi in France">
+<meta property="og:description" content="Walk through the deck slide by slide, with the thinking behind every decision.">
+<meta property="og:image" content="img/slide-01.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2A0A22;--plum:#6A0F4E;--blush:#FFE8F4;--white:#fff;
+  --pink:#EC008C;--orange:#FF7A00;--yellow:#FFD400;--green:#6CCB2F;--violet:#8B5CF6;--sky:#22B8EC;
+  --flav:#EC008C;
+  --line:3px solid var(--ink);
+  --shadow:5px 5px 0 var(--ink);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Fredoka",system-ui,sans-serif;color:var(--ink);background:var(--blush);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* ---------- app frame: whole page locked, only .panel scrolls ---------- */
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto 1fr;}
+
+.bar{display:flex;align-items:center;gap:14px;padding:10px clamp(14px,3vw,36px);font-weight:600;font-size:15px}
+.bar .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:6px 14px;border:var(--line);border-radius:999px;background:var(--white);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.bar .back:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.bar .crumb{flex:1;text-align:center;color:var(--plum);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .crumb b{color:var(--ink);font-weight:700}
+.bar .dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:6px 14px;border:var(--line);border-radius:999px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.bar .dl:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+
+/* ---------- stage (static top) ---------- */
+.stage{--sh:min(35vh,calc((100vw - 380px) * .5625),430px);
+  display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(0,auto) auto minmax(40px,.35fr);align-items:center;gap:clamp(10px,1.6vw,22px);
+  padding:2px clamp(14px,3vw,36px) 12px;}
+.canbox{position:relative;height:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:900px}
+.canbox .blob{position:absolute;width:min(78%,210px);aspect-ratio:1;border-radius:50%;background:var(--flav);top:50%;left:50%;transform:translate(-50%,-58%);transition:background .5s ease;border:var(--line)}
+.canbox img{position:relative;height:70%;max-width:100%;object-fit:contain;filter:drop-shadow(4px 5px 0 rgba(42,10,34,.85));transform-origin:50% 60%;transition:transform .22s cubic-bezier(.5,0,.75,0);will-change:transform}
+.canbox img.out{transform:rotateY(90deg) rotateZ(-8deg) scale(.92)}
+.canbox img.in{animation:canIn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes canIn{0%{transform:rotateY(-90deg) rotateZ(8deg) scale(.92)}100%{transform:rotateY(0) rotateZ(-6deg) scale(1)}}
+.canbox img.rest{transform:rotateZ(-6deg)}
+.canbox .flav{position:relative;margin-top:10px;padding:4px 12px;border:var(--line);border-radius:999px;background:var(--white);font-size:13px;font-weight:600;white-space:nowrap}
+.canbox .flav span{color:var(--flav);transition:color .4s}
+.bub{position:absolute;border-radius:50%;background:var(--white);border:2px solid var(--ink);pointer-events:none;animation:bub .9s ease-out forwards}
+@keyframes bub{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+
+.nav{width:54px;height:54px;border-radius:50%;border:var(--line);background:var(--white);box-shadow:var(--shadow);font-size:28px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .12s,box-shadow .12s,background .2s}
+.nav:hover{background:var(--yellow)}
+.nav:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.nav[disabled]{opacity:.35;cursor:default;box-shadow:none;transform:none;background:var(--white)}
+
+.deck{position:relative;display:flex;flex-direction:column;align-items:center}
+.screen{position:relative;height:var(--sh);aspect-ratio:16/9;border:var(--line);border-radius:14px;overflow:hidden;background:var(--white);box-shadow:7px 7px 0 var(--ink);touch-action:pan-y;cursor:zoom-in}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(var(--from,24px));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.screen img.on{opacity:1;transform:none}
+.count{position:absolute;right:10px;bottom:10px;z-index:2;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
+
+/* ---------- panel (scrolls) ---------- */
+.panelwrap{min-height:0;padding:0 clamp(14px,3vw,36px) clamp(12px,2vh,22px)}
+.panel{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--white);border:var(--line);border-radius:var(--r);box-shadow:var(--shadow);scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.sec{padding:clamp(22px,3vw,36px) clamp(20px,4vw,56px) clamp(26px,3.5vw,44px);border-bottom:2px dashed rgba(42,10,34,.25);transition:background .4s}
+.sec:last-child{border-bottom:0}
+.sec.active{background:linear-gradient(#fff,#fff) padding-box}
+.inner{max-width:1080px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600;background:var(--blush);transition:background .3s,color .3s}
+.sec.active .tag{background:var(--flav);color:var(--white)}
+h2{font-size:clamp(26px,3.2vw,40px);line-height:1.05;margin:12px 0 10px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:20px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;line-height:1.5;font-size:17px}
+.lead{font-size:19px;max-width:760px}
+.muted{color:var(--plum)}
+.hl{color:var(--pink);font-weight:600}
+.grid{display:grid;gap:16px;margin-top:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:var(--line);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink);padding:16px 18px}
+.card p{font-size:16px;margin:0}
+.pill{display:inline-block;padding:2px 12px;border:2px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600;margin-bottom:10px}
+.p-pink{background:var(--pink);color:#fff}.p-orange{background:var(--orange)}.p-green{background:var(--green)}.p-violet{background:var(--violet);color:#fff}.p-sky{background:var(--sky)}.p-yellow{background:var(--yellow)}
+
+/* facts */
+.facts .card{padding:14px 16px}
+.facts .k{font-size:13px;font-weight:600;color:var(--plum);text-transform:lowercase}
+.facts .v{font-size:24px;font-weight:700;line-height:1.1;margin-top:4px}
+.note{font-size:14px;color:var(--plum);margin-top:14px}
+
+/* toggles / tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 14px}
+.tabs button{padding:8px 16px;border:var(--line);border-radius:999px;background:var(--white);font-weight:600;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .2s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--white)}
+.tabs button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.tabpanel{animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* persona */
+.persona{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
+.avatar{aspect-ratio:1;border:var(--line);border-radius:50%;display:grid;place-items:center;font-size:56px;font-weight:700;color:#fff}
+.quote{font-size:20px;font-weight:600;margin:6px 0 14px}
+.rows{display:grid;gap:8px}
+.rows div{font-size:16px;line-height:1.4}
+.rows b{color:var(--pink);font-weight:600;margin-right:6px}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:16px}
+.map{position:relative;aspect-ratio:1.25;border:var(--line);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .ax{position:absolute;font-size:12px;font-weight:700}
+.map .dot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s}
+.map .dot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.map .dot.poppi{background:var(--pink);color:#fff}
+.map .dot.poppi::before{background:var(--yellow);border:2px solid var(--ink)}
+.map .dot:hover,.map .dot[aria-pressed="true"]{transform:translate(-50%,-50%) scale(1.08)}
+.mapinfo{min-height:150px}
+.statement{font-size:22px;line-height:1.35;font-weight:500}
+.statement b{color:var(--pink);font-weight:700}
+
+/* switch demo */
+.switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:16px}
+.scene{position:relative;aspect-ratio:4/3;border:var(--line);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);background:#ddd}
+.scene img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.85) brightness(1.05);transition:filter .9s ease}
+.scene.lit img{filter:none}
+.scene .open{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:10px 18px;border:var(--line);border-radius:999px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font-weight:700;cursor:pointer}
+.tagline{font-size:clamp(36px,4.6vw,58px);font-weight:700;color:var(--pink);line-height:1;margin:6px 0 4px}
+.tagline-fr{font-size:20px;font-weight:600;margin-bottom:12px}
+
+/* funnel */
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.stagebtn{position:relative;text-align:left;padding:14px 16px;border:var(--line);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s,background .25s}
+.stagebtn .s{font-size:22px;font-weight:700;display:block}
+.stagebtn .o{font-size:13px;font-weight:600;color:var(--plum)}
+.stagebtn[aria-selected="true"]{background:var(--c);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.stagebtn[aria-selected="true"] .o{color:var(--ink)}
+.stagedetail{margin-top:16px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px}
+.stagedetail .card .k{font-size:12px;font-weight:700;color:var(--plum);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+
+/* budget */
+.budget{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);gap:22px;margin-top:18px;align-items:stretch}
+.donutcard{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center}
+.donut{position:relative;width:190px;aspect-ratio:1}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.donut circle.seg{fill:none;stroke-width:26;cursor:pointer;transition:stroke-width .2s}
+.donut circle.seg.hot{stroke-width:36}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.donut .mid .v{font-size:26px;font-weight:700;line-height:1}
+.donut .mid .l{font-size:13px;font-weight:600;color:var(--plum);margin-top:4px;max-width:110px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.legend li{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;padding:4px 8px;border-radius:10px;font-size:15px;cursor:pointer}
+.legend li.hot{background:var(--blush)}
+.legend .sw{width:14px;height:14px;border-radius:4px;border:2px solid var(--ink)}
+.legend .amt{font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;gap:12px;height:200px;padding:10px 6px 0;border-bottom:2px solid var(--ink)}
+.bar-col{flex:1;display:flex;flex-direction:column-reverse;align-items:stretch;height:100%;position:relative;cursor:default}
+.bar-col span{display:block;border:2px solid var(--ink);border-bottom:0;transform-origin:bottom;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.bar-col span.on{border-radius:0}
+.bar-col span.burst{border-radius:8px 8px 0 0;margin-bottom:-2px}
+.bar-col span.on:last-child{border-radius:8px 8px 0 0}
+.grow .bar-col span{transform:scaleY(1)}
+.bar-col .tip{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}
+.months{display:flex;gap:12px;padding:6px 6px 0}
+.months div{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--plum)}
+.keyrow{display:flex;gap:16px;font-size:13px;font-weight:600;margin:10px 0 0}
+.keyrow i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fb{margin-top:20px;border:var(--line);border-radius:16px;background:var(--yellow);box-shadow:4px 4px 0 var(--ink);padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.fb .badge{padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:13px;font-weight:700;white-space:nowrap}
+.fb p{font-size:16px;margin:0 0 8px}
+.fb p:last-child{margin:0}
+.shift{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.shift span{padding:3px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--white);font-size:14px;font-weight:600}
+
+/* creative */
+.execs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.exec{border:var(--line);border-radius:16px;overflow:hidden;background:var(--white);box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column}
+.exec .media{aspect-ratio:3/4;background:var(--ink);position:relative;overflow:hidden}
+.exec .media img,.exec .media video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.exec:hover .media img{transform:scale(1.04)}
+.exec .body{padding:12px 14px 14px}
+.exec .body p{font-size:15px;margin:0 0 8px}
+.exec .when{font-size:13px;font-weight:600;color:var(--plum)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:var(--line);background:var(--yellow);font-size:22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.kpi .num{font-size:clamp(40px,5vw,60px);font-weight:700;color:var(--pink);line-height:1;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.kpi .what{font-size:18px;font-weight:600;margin-bottom:6px}
+.kpi .how{font-size:14px;color:var(--plum)}
+.why{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:15px;margin-top:6px}
+.flow span{padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--blush)}
+
+/* risks */
+.risks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.flip{perspective:1000px;min-height:190px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;min-height:190px;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;display:flex;flex-direction:column}
+.flip .f{background:var(--white)}
+.flip .b{background:var(--green);transform:rotateY(180deg)}
+.flip h3{font-size:19px}
+.flip .pill{align-self:flex-start}
+.flip .tap{margin-top:auto;font-size:13px;font-weight:600;color:var(--plum)}
+.flip .b .tap{color:var(--ink)}
+.learn{margin-top:22px}
+.learn ol{margin:8px 0 0;padding-left:22px}
+.learn li{font-size:17px;line-height:1.5;margin-bottom:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:var(--line);border-radius:999px;font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.cta a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.cta .a1{background:var(--pink);color:#fff}.cta .a2{background:var(--white)}
+.foot{font-size:13px;color:var(--plum);margin-top:26px}
+
+/* sugar */
+.sugar{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:center}
+.cubes{display:flex;flex-wrap:wrap;gap:8px;min-height:96px;align-content:flex-start;padding:14px;border:var(--line);border-radius:16px;background:var(--blush)}
+.cube{width:34px;height:34px;border:2.5px solid var(--ink);border-radius:7px;background:#fff;box-shadow:2px 2px 0 var(--ink);animation:drop .35s cubic-bezier(.3,1.5,.5,1) both}
+.cube.part{width:20px}
+@keyframes drop{from{opacity:0;transform:translateY(-18px) rotate(-10deg)}to{opacity:1;transform:none}}
+.sugarv{font-size:clamp(30px,3.4vw,42px);font-weight:700;line-height:1;margin:8px 0 6px}
+/* reveal */
+.reveal{position:relative;aspect-ratio:4/3;border:var(--line);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);--x:50%;user-select:none}
+.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.reveal .grey{filter:grayscale(1) contrast(.85) brightness(1.05);clip-path:inset(0 0 0 var(--x))}
+.reveal .handle{position:absolute;top:0;bottom:0;left:var(--x);width:3px;background:var(--ink);transform:translateX(-50%);pointer-events:none}
+.reveal .handle::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:var(--line);background:var(--yellow);display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:3px 3px 0 var(--ink)}
+.reveal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.reveal .lab{position:absolute;top:10px;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:700;pointer-events:none}
+/* split builder */
+.builder{margin-top:20px}
+.builder .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sl{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:5px 0}
+.sl label{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.sl label i{width:14px;height:14px;border:2px solid var(--ink);border-radius:4px;flex:none}
+.sl input{width:100%;accent-color:var(--c);height:28px}
+.sl output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.total{padding:4px 12px;border:2px solid var(--ink);border-radius:999px;font-weight:700;background:var(--green)}
+.total.bad{background:var(--orange)}
+.btn{padding:7px 14px;border:var(--line);border-radius:999px;background:#fff;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.verdict{margin-top:10px;font-size:15px;font-weight:600;color:var(--plum);min-height:22px}
+/* diagnosis */
+.diag .q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.diag .q span{font-weight:600;font-size:15px;min-width:120px}
+.seg2{display:inline-flex;border:var(--line);border-radius:999px;overflow:hidden}
+.seg2 button{border:0;background:#fff;padding:6px 14px;font-weight:600;cursor:pointer}
+.seg2 button+button{border-left:2px solid var(--ink)}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dx{margin-top:12px;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--blush);font-size:16px;line-height:1.45;animation:fadeUp .3s ease both}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(42,10,34,.85);display:none;place-items:center;z-index:50;padding:3vw;cursor:zoom-out}
+.lb.show{display:grid}
+.lb img{max-width:100%;max-height:100%;border:var(--line);border-radius:12px;background:#fff}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- smaller screens ---------- */
+/* panel content adapts to the panel's own width */
+.panel{container-type:inline-size}
+@container (max-width:1000px){
+  .g4,.execs,.funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stagedetail{grid-template-columns:1fr 1fr}
+  .budget{grid-template-columns:1fr}
+}
+@container (max-width:720px){
+  .sugar,.switch,.mapwrap,.why{grid-template-columns:1fr}
+  .kpis,.risks,.g3{grid-template-columns:1fr}
+}
+/* laptops and desktops: deck on the left, notes on the right */
+@media (min-width:1100px){
+  .app{grid-template-columns:minmax(0,50fr) minmax(0,50fr);grid-template-rows:auto minmax(0,1fr)}
+  .bar{grid-column:1/-1}
+  .stage{align-self:stretch;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"prev deck next" "can can can";align-content:center;gap:22px 12px;padding:0 8px 22px clamp(18px,3vw,40px)}
+  .deck{grid-area:deck}
+  .screen{height:auto;width:100%;max-width:calc((100dvh - 330px) * 16 / 9);margin:0 auto}
+  .canbox{grid-area:can;height:clamp(150px,26vh,250px)}
+  .canbox .blob{width:auto;height:70%;transform:translate(-50%,-60%)}
+  .canbox img{height:66%}
+  #prev{grid-area:prev}#next{grid-area:next}
+  .stage>.spacer{display:none}
+  .panelwrap{padding:0 clamp(18px,3vw,40px) 22px 16px}
+  .sec{padding-left:clamp(20px,3vw,44px);padding-right:clamp(20px,3vw,44px)}
+}
+@media (max-width:820px){
+  .sugar{grid-template-columns:1fr}
+  .sl{grid-template-columns:1fr auto}.sl input{grid-column:1/-1;grid-row:2}
+  .bar .crumb{display:none}
+  .bar{justify-content:space-between}
+  .stage{--sh:calc((100vw - 28px) * .5625);grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"prev deck next" "can can can";gap:8px 8px;padding-bottom:10px}
+  .deck{grid-area:deck}
+  .screen{height:auto;width:100%;box-shadow:5px 5px 0 var(--ink)}
+  .canbox{grid-area:can;height:64px;flex-direction:row;gap:10px}
+  .canbox .blob{display:none}
+  .canbox img{height:70px;left:0}
+  .canbox .flav{margin:0;font-size:12px}
+  #prev{grid-area:prev}#next{grid-area:next}
+  .nav{width:40px;height:40px;font-size:22px;box-shadow:2px 2px 0 var(--ink)}
+  .stage > .spacer{display:none}
+  .g2,.g3,.kpis,.risks,.why,.mapwrap,.switch,.execs,.funnel,.stagedetail{grid-template-columns:1fr}
+  .funnel{grid-template-columns:1fr 1fr}
+  .persona{grid-template-columns:1fr}
+  .avatar{width:96px}
+  .donutcard{grid-template-columns:1fr;justify-items:center}
+  .legend{width:100%}
+  .fb{grid-template-columns:1fr}
+  p,.lead{font-size:16px}
+}
+@media (max-height:700px) and (min-width:821px){
+  .stage{--sh:min(31vh,calc((100vw - 380px) * .5625))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <a class="back" href="../#work">&larr; portfolio</a>
+    <div class="crumb"><b>poppi</b> &middot; integrated media plan &middot; emlyon business school</div>
+    <a class="dl" href="poppi-media-plan.pdf" download>deck PDF &darr;</a>
+  </header>
+
+  <section class="stage" aria-label="Presentation deck">
+    <div class="canbox" id="canbox" aria-hidden="true">
+      <div class="blob"></div>
+      <img id="can" class="rest" src="img/can-strawberry-lemon.webp" alt="">
+      <div class="flav">now pouring: <span id="flavname">strawberry lemon</span></div>
+    </div>
+    <button class="nav" id="prev" aria-label="Previous slide">&#8249;</button>
+    <div class="deck">
+      <div class="screen" id="screen" role="img" aria-roledescription="slide" aria-label="Slide 1 of 10"></div>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <button class="nav" id="next" aria-label="Next slide">&#8250;</button>
+    <div class="spacer"></div>
+  </section>
+
+  <div class="panelwrap">
+    <main class="panel" id="panel" tabindex="-1" aria-live="off">
+
+      <!-- 1 -->
+      <section class="sec" data-i="0" id="s1">
+        <div class="inner">
+          <span class="tag">01 &middot; the brief</span>
+          <h2>Launch a soda nobody in France has tried.</h2>
+          <p class="lead">poppi is a low-sugar soda that is big in the US and has just arrived in the UK. In France, nobody knows it yet. For the Integrated Marketing Communications course at emlyon, our group of four built the media plan to launch it, from audience to budget to KPIs.</p>
+          <div class="grid g4 facts">
+            <div class="card"><div class="k">market</div><div class="v">France</div></div>
+            <div class="card"><div class="k">campaign flight</div><div class="v">Mar to Aug 2027</div></div>
+            <div class="card"><div class="k">media budget</div><div class="v">€1.2M</div></div>
+            <div class="card"><div class="k">sales target</div><div class="v">€2M</div></div>
+          </div>
+          <div class="grid g2">
+            <div class="card"><span class="pill p-violet">my part</span><p>I led slides 5 to 8: the big idea, the channel plan, flighting and budget, and the creative executions. I also took the budget questions in the feedback round.</p></div>
+            <div class="card"><span class="pill p-yellow">how to read this page</span><p>Use the arrows beside the slide, your keyboard, or just scroll this panel: the slide and the notes always stay on the same topic. Tap a slide to see it full size.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="sec" data-i="1" id="s2">
+        <div class="inner">
+          <span class="tag">02 &middot; the objective</span>
+          <h2>One number: €2M sold in one season.</h2>
+          <p class="lead">With no shelf history in France there is no baseline to grow from, so the goal is an absolute one: <span class="hl">€2M of retail sell-out</span> between March and August 2027. One spring to make poppi the soda of the summer.</p>
+          <div class="grid g3">
+            <div class="card"><span class="pill p-pink">the problem</span><p>No awareness, no shelf history and no word of mouth in France.</p></div>
+            <div class="card"><span class="pill p-orange">the goliath</span><p>Coca-Cola, and the guilt people feel after a can of it.</p></div>
+            <div class="card"><span class="pill p-green">the move</span><p>Reach for poppi when you want the moment to be fun, minus the sugar guilt.</p></div>
+          </div>
+          <div class="sugar">
+            <div>
+              <h3>The guilt, in sugar cubes</h3>
+              <p style="font-size:16px">Pick a can. One cube is about 4g of sugar.</p>
+              <div class="tabs" id="sugartabs" role="tablist" aria-label="Choose a drink" style="margin:8px 0 0">
+                <button role="tab" aria-selected="true" data-g="35">Coca-Cola</button>
+                <button role="tab" aria-selected="false" data-g="5">poppi</button>
+                <button role="tab" aria-selected="false" data-g="0">Coke Zero</button>
+              </div>
+            </div>
+            <div>
+              <div class="sugarv" id="sugarv">35g</div>
+              <div class="cubes" id="cubes" aria-live="polite"></div>
+              <p class="note" style="margin-top:8px" id="sugarnote"></p>
+            </div>
+          </div>
+          <p class="note">Context that matters later: poppi has been owned by PepsiCo since May 2025, so it can launch on a distribution network that already reaches French shelves.</p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="sec" data-i="2" id="s3">
+        <div class="inner">
+          <span class="tag">03 &middot; audience</span>
+          <h2>Soda lovers who feel bad about the sugar.</h2>
+          <p class="lead">18 to 30 year olds in France's big cities who already drink soda. They love how it makes a moment feel, not what's in it, and they feel guilty about the sugar. Two people sum them up.</p>
+          <div class="tabs" role="tablist" aria-label="Personas">
+            <button role="tab" aria-selected="true" data-p="0">Inès, 22 &middot; primary</button>
+            <button role="tab" aria-selected="false" data-p="1">Hugo, 27 &middot; secondary</button>
+          </div>
+          <div id="persona" class="tabpanel"></div>
+          <p class="note">Paid ads target people aged 18 and over. Younger fans still see the Fashion Week stunt and the festival.</p>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="sec" data-i="3" id="s4">
+        <div class="inner">
+          <span class="tag">04 &middot; positioning</span>
+          <h2>Sell fun, not health.</h2>
+          <p class="statement">For <b>young French soda lovers</b>, poppi is the <b>fun soda</b> that <b>makes any moment pop</b>, because <b>it tastes like soda with a lot less sugar</b>.</p>
+          <div class="mapwrap">
+            <div class="map" id="map">
+              <svg viewBox="0 0 100 80" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="6" y1="40" x2="94" y2="40" stroke="#2A0A22" stroke-width=".5"/>
+                <line x1="50" y1="6" x2="50" y2="74" stroke="#2A0A22" stroke-width=".5"/>
+              </svg>
+              <span class="ax" style="top:2%;left:50%;transform:translateX(-50%)">tastes like soda</span>
+              <span class="ax" style="bottom:2%;left:50%;transform:translateX(-50%)">tastes like health</span>
+              <span class="ax" style="left:2%;top:calc(50% + 6px)">for function</span>
+              <span class="ax" style="right:2%;top:calc(50% + 6px)">for fun</span>
+            </div>
+            <div class="mapinfo card" id="mapinfo" aria-live="polite"></div>
+          </div>
+          <p class="note">Why no gut-health claims? poppi doesn't make its prebiotic claim in the UK because of health-claim rules, and France follows the same EU rules. So the brand competes on taste and fun, where Coca-Cola is strong but full of sugar.</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="sec" data-i="4" id="s5">
+        <div class="inner">
+          <span class="tag">05 &middot; the big idea</span>
+          <div class="switch">
+            <div>
+              <div class="tagline">make it popp!</div>
+              <div class="tagline-fr">fais-le pétiller !</div>
+              <p class="note" style="margin:0 0 8px">Drag across the picture to open the can.</p>
+              <p>One switch runs through every execution: a grey, dull scene, one can opens, and colour, music and people come alive. On the runway, in the feed, in the metro and at the festival.</p>
+              <p class="note">The French line isn't decoration. Under the loi Toubon (1994), ads in France must translate any English slogan, so every asset carries both.</p>
+            </div>
+            <div class="reveal" id="reveal">
+              <img src="img/exec-couture.webp" alt="Illustration of a model on a runway in a poppi can dress, in full colour">
+              <img class="grey" src="img/exec-couture.webp" alt="">
+              <span class="lab" style="left:10px">with poppi</span><span class="lab" style="right:10px">without</span>
+              <div class="handle"></div>
+              <input type="range" min="0" max="100" value="50" id="revealr" aria-label="Drag to turn the scene from grey to colour">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section class="sec" data-i="5" id="s6">
+        <div class="inner">
+          <span class="tag">06 &middot; channels</span>
+          <h2>One idea, four jobs.</h2>
+          <p class="lead">Each stage of the journey gets a channel built for it, a KPI to judge it by, and a place in the PESO model (paid, earned, shared, owned). Pick a stage.</p>
+          <div class="funnel" role="tablist" aria-label="Journey stages" id="funnel"></div>
+          <div class="stagedetail tabpanel" id="stagedetail"></div>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="sec" data-i="6" id="s7">
+        <div class="inner">
+          <span class="tag">07 &middot; flighting + budget</span>
+          <h2>€1.2M, spent in pulses.</h2>
+          <p class="lead">A challenger budget, so the idea and the integration have to do the work, not media weight. A steady always-on base runs March to July, with two bursts: Fashion Week in March and the festival in June.</p>
+          <div class="budget">
+            <div class="card donutcard">
+              <div class="donut" id="donut">
+                <svg viewBox="0 0 200 200" id="donutsvg"></svg>
+                <div class="mid"><div class="v" id="dv">€1.2M</div><div class="l" id="dl">total budget</div></div>
+              </div>
+              <ul class="legend" id="legend"></ul>
+            </div>
+            <div class="card">
+              <h3>Monthly spend, €k</h3>
+              <div class="bars" id="bars"></div>
+              <div class="months" id="months"></div>
+              <div class="keyrow"><span><i style="background:var(--violet)"></i>always-on</span><span><i style="background:var(--pink)"></i>burst</span></div>
+            </div>
+          </div>
+          <div class="fb">
+            <span class="badge">feedback &rarr; change</span>
+            <div>
+              <p><b>The feedback:</b> only 5% for retail is too little for a drinks brand, where most choices happen at the shelf.</p>
+              <div class="shift"><span>retail 5% &rarr; 15%</span><span>OOH 20% &rarr; 15%</span><span>Fashion Week 15% &rarr; 10%</span></div>
+              <p><b>Why 15% and not more:</b> poppi is a PepsiCo brand. Distribution, sales teams and shelf space already exist, so our money only has to buy visibility in store: retail media, end-caps and fridges.</p>
+            </div>
+          </div>
+          <div class="card builder">
+            <div class="head">
+              <div><h3 style="margin:0">Your turn: split the €1.2M</h3><p class="note" style="margin:2px 0 0">Move the sliders and see what each channel gets.</p></div>
+              <div style="display:flex;gap:10px;align-items:center"><span class="total" id="total">100%</span><button class="btn" id="reset">reset to our plan</button></div>
+            </div>
+            <div id="sliders"></div>
+            <div class="verdict" id="verdict" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section class="sec" data-i="7" id="s8">
+        <div class="inner">
+          <span class="tag">08 &middot; creative</span>
+          <h2>One switch, everywhere.</h2>
+          <p class="lead">Four executions of the same idea, timed to the flight.</p>
+          <div class="execs">
+            <article class="exec"><div class="media"><img src="img/exec-couture.webp" alt="poppi couture runway illustration" loading="lazy"></div><div class="body"><span class="pill p-pink">stunt</span><h3>poppi couture</h3><p>A model walks a can-inspired dress down a grey runway that turns to colour.</p><div class="when">Paris Fashion Week &middot; 1 to 9 March</div></div></article>
+            <article class="exec"><div class="media"><video id="film" src="img/exec-film.mp4" poster="img/exec-film-poster.webp" muted loop playsinline preload="none"></video><button class="play" id="play" aria-label="Play the popp! film">&#9654;</button></div><div class="body"><span class="pill p-orange">social</span><h3>popp! films</h3><p>A dull party turns into a disco the moment a poppi opens.</p><div class="when">TikTok, Reels &middot; from March</div></div></article>
+            <article class="exec"><div class="media"><img src="img/exec-poster.webp" alt="Grey metro poster with one bright poppi can" loading="lazy"></div><div class="body"><span class="pill p-green">OOH</span><h3>grey to colour</h3><p>Bored commuters in grey, one bright poppi can.</p><div class="when">Metro and malls &middot; April to July</div></div></article>
+            <article class="exec"><div class="media"><img src="img/exec-booth.webp" alt="poppi festival booth illustration" loading="lazy"></div><div class="body"><span class="pill p-violet">event</span><h3>fête de la poppi</h3><p>A poppi booth with free tastings on music night.</p><div class="when">Paris + 3 cities &middot; 21 June</div></div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section class="sec" data-i="8" id="s9">
+        <div class="inner">
+          <span class="tag">09 &middot; KPIs</span>
+          <h2>One KPI per stage.</h2>
+          <div class="kpis">
+            <div class="card kpi"><span class="pill p-pink">awareness</span><div class="num" data-to="3" data-pre="×">×0</div><div class="what">search interest vs February</div><div class="how">measured by Google Trends</div></div>
+            <div class="card kpi"><span class="pill p-orange">consideration</span><div class="num" data-to="250" data-suf="k">0k</div><div class="what">cans tried in 3 months</div><div class="how">measured by sampling + retail data</div></div>
+            <div class="card kpi"><span class="pill p-green">conversion</span><div class="num" data-to="2" data-pre="€" data-suf="M">€0M</div><div class="what">sold in France, March to August</div><div class="how">measured by retailer sell-out data</div></div>
+          </div>
+          <div class="why">
+            <div class="card">
+              <span class="pill p-yellow">feedback &rarr; change</span>
+              <h3>Why spend €1.2M to sell €2M?</h3>
+              <p>Because this is a launch, not a payback campaign. The €2M is retail sell-out, so poppi's own share is lower still. What the money really buys is awareness and first trial, and brand recognition keeps paying back for years in repeat purchases. Year one is judged on whether France now knows poppi and has tried it.</p>
+            </div>
+            <div class="card">
+              <span class="pill p-sky">try it: read the results</span>
+              <h3>What if the numbers come in like this?</h3>
+              <div class="diag">
+                <div class="q"><span>search interest</span><div class="seg2" data-k="s"><button aria-pressed="true" data-v="1">tripled</button><button aria-pressed="false" data-v="0">flat</button></div></div>
+                <div class="q"><span>sales</span><div class="seg2" data-k="b"><button aria-pressed="false" data-v="1">on track</button><button aria-pressed="true" data-v="0">behind</button></div></div>
+                <div class="dx" id="dx"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="sec" data-i="9" id="s10">
+        <div class="inner">
+          <span class="tag">10 &middot; risks</span>
+          <h2>Risks we've priced in.</h2>
+          <p class="lead">Tap a risk to see the fix.</p>
+          <div class="risks">
+            <button class="flip"><div class="in"><div class="f"><span class="pill p-pink">risk 1</span><h3>A health claim gets us in legal trouble</h3><span class="tap">tap for the fix &#8635;</span></div><div class="b"><span class="pill p-yellow">fix</span><h3>Fun only, no gut-health words, and a legal check on every asset.</h3><span class="tap">&#8635;</span></div></div></button>
+            <button class="flip"><div class="in"><div class="f"><span class="pill p-orange">risk 2</span><h3>Fashion feels too posh for a fun brand</h3><span class="tap">tap for the fix &#8635;</span></div><div class="b"><span class="pill p-yellow">fix</span><h3>A playful young designer. The runway is a party, not a catwalk.</h3><span class="tap">&#8635;</span></div></div></button>
+            <button class="flip"><div class="in"><div class="f"><span class="pill p-violet">risk 3</span><h3>People try it once and don't love the taste</h3><span class="tap">tap for the fix &#8635;</span></div><div class="b"><span class="pill p-yellow">fix</span><h3>Sample first, and lead with the best-selling flavours.</h3><span class="tap">&#8635;</span></div></div></button>
+          </div>
+          <div class="learn card">
+            <h3>What I took away</h3>
+            <ol>
+              <li>A small budget works when one idea runs through every channel. The grey-to-colour switch made each execution easy to recognise.</li>
+              <li>The plan has to cover the shelf. For a drink, the last metre decides the sale, so retail can't be an afterthought, even with PepsiCo behind the brand.</li>
+              <li>Giving each stage its own KPI means a weak result shows you where the plan broke.</li>
+            </ol>
+          </div>
+          <div class="cta">
+            <a class="a1" href="poppi-media-plan.pdf" download>download the deck (PDF)</a>
+            <a class="a2" href="../#work">&larr; back to all projects</a>
+          </div>
+          <p class="foot">Student project for emlyon business school (Integrated Marketing Communications, 2026). Not affiliated with poppi or PepsiCo. Can photos are poppi's own product images, used for illustration only.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Slide, full size"><img id="lbimg" alt=""></div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const FL = {
+  'strawberry-lemon': ['strawberry lemon', '#EC008C'],
+  'wild-berry': ['wild berry', '#22B8EC'],
+  'lemon-lime': ['lemon lime', '#6CCB2F'],
+  'cherry-cola': ['cherry cola', '#A21C5B'],
+  'cream-soda': ['cream soda', '#2F63D6'],
+  'root-beer': ['root beer', '#8A2233']
+};
+const S = [
+  ['strawberry-lemon', 'Cover: poppi media plan'],
+  ['wild-berry', 'The objective'],
+  ['lemon-lime', 'Who it is for'],
+  ['cherry-cola', 'Where we stand'],
+  ['strawberry-lemon', 'The big idea: make it popp!'],
+  ['cream-soda', 'Channels: one idea, four jobs'],
+  ['lemon-lime', 'Flighting and budget'],
+  ['root-beer', 'Creative: one switch, everywhere'],
+  ['wild-berry', 'KPIs: what success looks like'],
+  ['cherry-cola', 'Risks we have priced in']
+];
+const N = S.length;
+
+/* build slides + dots */
+const screen = $('#screen');
+S.forEach((s, i) => {
+  const im = new Image();
+  im.src = 'img/slide-' + String(i + 1).padStart(2, '0') + '.webp';
+  im.alt = 'Slide ' + (i + 1) + ': ' + s[1];
+  im.decoding = 'async';
+  if (i > 1) im.loading = 'lazy';
+  screen.appendChild(im);
+});
+Object.keys(FL).forEach(k => { const p = new Image(); p.src = 'img/can-' + k + '.webp'; });
+
+const imgs = [...screen.children], secs = $$('.sec'), panel = $('#panel');
+const can = $('#can'), canbox = $('#canbox');
+let cur = -1, flav = 'strawberry-lemon';
+
+function bubbles() {
+  if (reduce) return;
+  const r = canbox.getBoundingClientRect();
+  for (let k = 0; k < 9; k++) {
+    const b = document.createElement('span'); b.className = 'bub';
+    const sz = 6 + Math.random() * 14;
+    b.style.cssText = 'width:' + sz + 'px;height:' + sz + 'px;left:' + (r.width / 2 - sz / 2 + (Math.random() - .5) * 40) + 'px;top:' + (r.height * .35) + 'px;--dx:' + ((Math.random() - .5) * 160) + 'px;--dy:' + (-40 - Math.random() * 120) + 'px';
+    canbox.appendChild(b); setTimeout(() => b.remove(), 950);
+  }
+}
+function setCan(key) {
+  const [name, col] = FL[key];
+  document.documentElement.style.setProperty('--flav', col);
+  $('#flavname').textContent = name;
+  if (key === flav) return;
+  flav = key;
+  if (reduce) { can.src = 'img/can-' + key + '.webp'; return; }
+  can.className = 'out';
+  setTimeout(() => {
+    can.src = 'img/can-' + key + '.webp';
+    can.className = 'in'; bubbles();
+    setTimeout(() => can.className = 'rest', 520);
+  }, 220);
+}
+
+let prog = false, progT, spyT;
+function scrollPanelTo(i, smooth) {
+  prog = true; clearTimeout(progT);
+  progT = setTimeout(() => prog = false, smooth && !reduce ? 900 : 60);
+  panel.scrollTo({ top: secs[i].offsetTop, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+}
+panel.addEventListener('scrollend', () => { clearTimeout(progT); setTimeout(() => prog = false, 30); });
+/* scrolling the notes moves the slide too */
+panel.addEventListener('scroll', () => {
+  if (prog) return;
+  clearTimeout(spyT);
+  spyT = setTimeout(() => {
+    const line = panel.scrollTop + panel.clientHeight * .35;
+    let k = 0;
+    secs.forEach((sec, j) => { if (sec.offsetTop <= line) k = j; });
+    if (panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 4) k = N - 1;
+    go(k, { fromPanel: true });
+  }, 90);
+}, { passive: true });
+
+const enter = { 6: growBars, 8: countUp };
+function go(i, opts = {}) {
+  i = Math.max(0, Math.min(N - 1, i));
+  if (i === cur) return;
+  const dir = i > cur ? 1 : -1;
+  imgs.forEach((im, k) => {
+    im.style.setProperty('--from', (k === i ? 24 * dir : -24 * dir) + 'px');
+    im.classList.toggle('on', k === i);
+  });
+  secs.forEach((s, k) => s.classList.toggle('active', k === i));
+  $('#count').textContent = (i + 1) + ' / ' + N;
+  screen.setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + N + ': ' + S[i][1]);
+  $('#prev').disabled = i === 0; $('#next').disabled = i === N - 1;
+  $('#live').textContent = 'Slide ' + (i + 1) + ' of ' + N + ', ' + S[i][1];
+  setCan(S[i][0]);
+  if (!opts.fromPanel) scrollPanelTo(i, cur !== -1 && !opts.instant);
+  if (enter[i]) setTimeout(enter[i], cur === -1 ? 300 : 450);
+  cur = i;
+  history.replaceState(null, '', '#slide-' + (i + 1));
+}
+
+$('#prev').onclick = () => go(cur - 1);
+$('#next').onclick = () => go(cur + 1);
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if ($('#lb').classList.contains('show')) { if (e.key === 'Escape' || e.key.startsWith('Arrow')) closeLb(); if (!e.key.startsWith('Arrow')) return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(N - 1);
+});
+/* swipe */
+let tx = null, ty = 0;
+screen.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+screen.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; go(cur + (dx < 0 ? 1 : -1)); setTimeout(() => swiped = false, 300); }
+});
+let swiped = false;
+/* lightbox */
+const lb = $('#lb');
+screen.onclick = () => { if (swiped) return; $('#lbimg').src = imgs[cur].src; $('#lbimg').alt = imgs[cur].alt; lb.classList.add('show'); };
+const closeLb = () => lb.classList.remove('show');
+lb.onclick = closeLb;
+addEventListener('resize', () => scrollPanelTo(cur, false));
+
+/* ---- personas ---- */
+const P = [
+  { n: 'Inès', a: 22, c: '#EC008C', who: 'Student in Paris, out most weekends.', q: '“I love coke, I just feel bad after.”', crave: 'a treat that looks good on camera', hate: 'the guilt after a can of coke', where: 'TikTok, Instagram Reels', note: 'The budget is built around her.' },
+  { n: 'Hugo', a: 27, c: '#8B5CF6', who: 'Junior job in Paris, festivals and after-work drinks.', q: '“Coke Zero is fine, it’s just boring.”', crave: 'something new to try', hate: 'diet drinks that taste fake', where: 'Instagram, YouTube, metro screens', note: 'We pick him up on the way: he already drinks zero-sugar colas and is bored of them.' }
+];
+function persona(k) {
+  const p = P[k];
+  $$('#s3 .tabs button').forEach((b, j) => b.setAttribute('aria-selected', j === k));
+  const el = $('#persona'); el.classList.remove('tabpanel'); void el.offsetWidth; el.classList.add('tabpanel');
+  el.innerHTML = '<div class="card persona"><div class="avatar" style="background:' + p.c + '">' + p.n[0] + '</div><div><h3>' + p.n + ', ' + p.a + '</h3><p class="muted" style="margin:0">' + p.who + '</p><div class="quote">' + p.q + '</div><div class="rows"><div><b>craves</b>' + p.crave + '</div><div><b>can’t stand</b>' + p.hate + '</div><div><b>scrolls on</b>' + p.where + '</div></div><p class="note" style="margin-bottom:0">' + p.note + '</p></div></div>';
+}
+$$('#s3 .tabs button').forEach((b, j) => b.onclick = () => persona(j));
+persona(0);
+
+/* ---- perceptual map ---- */
+const M = [
+  { n: 'poppi', x: .78, y: .2, cls: 'poppi', t: 'poppi', d: 'The only brand that tastes like soda, is made for fun, and has 5g of sugar or less per can, with real fruit juice and cans that stand out on shelf.' },
+  { n: 'coca-cola', x: .62, y: .4, t: 'Coca-Cola', d: 'Fun and tastes like soda, which is why it is the goliath. But it is full of sugar, and that guilt is the gap poppi steps into.' },
+  { n: 'coke zero', x: .24, y: .22, t: 'Coke Zero', d: 'Tastes like soda but sells function: zero sugar. Hugo drinks it and finds it boring. poppi is a brand built on fun, not a diet version of something else.' },
+  { n: 'kombucha', x: .24, y: .76, t: 'Kombucha', d: 'Low sugar but tastes like health and sells wellness. Not what a soda lover reaches for on a night out.' }
+];
+const map = $('#map'), info = $('#mapinfo');
+M.forEach((m, k) => {
+  const b = document.createElement('button'); b.className = 'dot ' + (m.cls || '');
+  b.style.left = (m.x * 100) + '%'; b.style.top = (m.y * 100) + '%'; b.textContent = m.n;
+  b.onclick = b.onmouseenter = () => pick(k);
+  map.appendChild(b);
+});
+function pick(k) {
+  $$('#map .dot').forEach((d, j) => d.setAttribute('aria-pressed', j === k));
+  info.innerHTML = '<span class="pill ' + (k === 0 ? 'p-pink' : 'p-yellow') + '">' + M[k].t + '</span><p>' + M[k].d + '</p><p class="note" style="margin:8px 0 0">Tap or hover the other brands to compare.</p>';
+}
+pick(0);
+
+/* ---- big idea: drag from grey to colour ---- */
+const rv = $('#reveal'), rr = $('#revealr');
+rr.oninput = () => rv.style.setProperty('--x', rr.value + '%');
+
+/* ---- sugar cubes ---- */
+const SG = { 35: 'A 330ml can of Coca-Cola carries about 35g of sugar.', 5: 'poppi has 5g of sugar or less per can.', 0: 'Zero sugar, but it sells function, not fun. That is the gap poppi fills.' };
+function sugar(g) {
+  $$('#sugartabs button').forEach(b => b.setAttribute('aria-selected', +b.dataset.g === g));
+  $('#sugarv').textContent = (g === 5 ? '≤ ' : '') + g + 'g';
+  const full = Math.floor(g / 4), part = g % 4 > 0;
+  let h = ''; for (let k = 0; k < full; k++) h += '<span class="cube" style="animation-delay:' + k * 45 + 'ms"></span>';
+  if (part) h += '<span class="cube part" style="animation-delay:' + full * 45 + 'ms"></span>';
+  $('#cubes').innerHTML = h || '<span style="font-weight:600;color:var(--plum)">no cubes at all</span>';
+  $('#sugarnote').textContent = SG[g];
+}
+$$('#sugartabs button').forEach(b => b.onclick = () => sugar(+b.dataset.g));
+sugar(35);
+
+/* ---- KPI diagnosis ---- */
+const DX = {
+  '11': '<b>It is working.</b> People are searching and buying. Keep the always-on running and lean into the festival.',
+  '10': '<b>A distribution or price problem, not the creative.</b> People know poppi but are not finding or choosing it on shelf. Push retail and sampling.',
+  '01': '<b>The shelf is doing the work, the ads are not.</b> Sales hold up without buzz, so refresh the films and creator content.',
+  '00': '<b>Awareness has not landed.</b> Check reach and frequency first, before touching price or product.'
+};
+const st = { s: 1, b: 0 };
+function diag() { $('#dx').innerHTML = DX['' + st.s + st.b]; }
+$$('.seg2').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+  st[g.dataset.k] = +b.dataset.v;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  diag();
+}));
+diag();
+
+/* ---- funnel ---- */
+const F = [
+  { s: 'see', o: 'awareness', c: '#EC008C', ex: 'Fashion Week stunt', d: 'A poppi couture show puts Paris on notice in one week and earns press.', ch: 'Fashion Week show, press, Instagram', k: 'press mentions', p: 'earned + shared' },
+  { s: 'think', o: 'consideration', c: '#FF7A00', ex: 'Ads + creators', d: 'TikTok, Reels and YouTube repeat the dull-to-fun switch until it sticks.', ch: 'TikTok, Reels, YouTube, creators', k: 'CPM, cost per view', p: 'paid + shared' },
+  { s: 'do', o: 'conversion', c: '#6CCB2F', ex: 'OOH + sampling', d: 'Metro and mall screens, shops and sampling turn curiosity into a first can.', ch: 'metro screens, shops, sampling', k: 'cans sampled, sales', p: 'paid + owned' },
+  { s: 'come back', o: 'loyalty', c: '#22B8EC', ex: 'Fête de la poppi', d: 'Pop-up stages on 21 June bring fans back, and they post about it.', ch: 'pop-ups, socials, #fêtedelapoppi', k: '#fêtedelapoppi posts', p: 'owned + earned' }
+];
+const fun = $('#funnel');
+F.forEach((f, k) => {
+  const b = document.createElement('button'); b.className = 'stagebtn'; b.setAttribute('role', 'tab'); b.style.setProperty('--c', f.c);
+  b.innerHTML = '<span class="s">' + f.s + '</span><span class="o">' + f.o + '</span>';
+  b.onclick = () => stage(k); fun.appendChild(b);
+});
+function stage(k) {
+  const f = F[k];
+  [...fun.children].forEach((b, j) => b.setAttribute('aria-selected', j === k));
+  const el = $('#stagedetail'); el.classList.remove('tabpanel'); void el.offsetWidth; el.classList.add('tabpanel');
+  el.innerHTML = '<div class="card"><div class="k">' + f.ex + '</div><p>' + f.d + '</p></div><div class="card"><div class="k">channels</div><p>' + f.ch + '</p></div><div class="card"><div class="k">KPI</div><p>' + f.k + '</p></div><div class="card"><div class="k">PESO</div><p>' + f.p + '</p></div>';
+}
+stage(0);
+
+/* ---- budget donut ---- */
+const B = [
+  ['creators', 25, '#EC008C'], ['paid social', 25, '#FF7A00'], ['retail', 15, '#8B5CF6'],
+  ['OOH', 15, '#FFD400'], ['Fashion Week', 10, '#6CCB2F'], ['festival + sampling', 10, '#22B8EC']
+];
+const R = 80, C2 = 2 * Math.PI * R; let acc = 0, svg = '';
+B.forEach((b, k) => {
+  const len = C2 * b[1] / 100;
+  svg += '<circle class="seg" data-k="' + k + '" cx="100" cy="100" r="' + R + '" stroke="' + b[2] + '" stroke-dasharray="' + (len - 2) + ' ' + (C2 - len + 2) + '" stroke-dashoffset="' + (-acc) + '"/>';
+  acc += len;
+});
+$('#donutsvg').innerHTML = '<circle cx="100" cy="100" r="' + (R + 15) + '" fill="none" stroke="#2A0A22" stroke-width="2.5"/><circle cx="100" cy="100" r="' + (R - 15) + '" fill="none" stroke="#2A0A22" stroke-width="2.5"/>' + svg;
+$('#legend').innerHTML = B.map((b, k) => '<li data-k="' + k + '"><span class="sw" style="background:' + b[2] + '"></span><span>' + b[0] + '</span><span class="amt">' + b[1] + '% &middot; €' + (b[1] * 12) + 'k</span></li>').join('');
+function hot(k) {
+  $$('#donutsvg .seg').forEach(s => s.classList.toggle('hot', +s.dataset.k === k));
+  $$('#legend li').forEach(l => l.classList.toggle('hot', +l.dataset.k === k));
+  if (k < 0) { $('#dv').textContent = '€1.2M'; $('#dl').textContent = 'total budget'; return; }
+  $('#dv').textContent = '€' + (B[k][1] * 12) + 'k'; $('#dl').textContent = B[k][0] + ', ' + B[k][1] + '%';
+}
+$$('#donutsvg .seg, #legend li').forEach(el => { el.onmouseenter = el.onclick = () => hot(+el.dataset.k); });
+$('#donut').onmouseleave = $('#legend').onmouseleave = () => hot(-1);
+
+/* ---- monthly bars ---- */
+const MO = [['mar', 192, 120, 'Fashion Week'], ['apr', 192, 0], ['may', 192, 0], ['jun', 192, 120, 'festival'], ['jul', 192, 0]];
+const max = 340;
+$('#bars').innerHTML = MO.map((m, k) => '<div class="bar-col" title="' + m[0] + ': €' + (m[1] + m[2]) + 'k"><span class="on" style="height:' + (m[1] / max * 100) + '%;background:var(--violet);transition-delay:' + (k * 70) + 'ms"></span>' + (m[2] ? '<span class="burst" style="height:' + (m[2] / max * 100) + '%;background:var(--pink);transition-delay:' + (k * 70 + 250) + 'ms"></span>' : '') + '<div class="tip" style="bottom:calc(' + ((m[1] + m[2]) / max * 100) + '% + 4px)">€' + (m[1] + m[2]) + 'k</div></div>').join('');
+$('#months').innerHTML = MO.map(m => '<div>' + m[0] + (m[3] ? '<br><span style="font-weight:500">' + m[3] + '</span>' : '') + '</div>').join('');
+function growBars() { $('#bars').classList.add('grow'); }
+
+/* ---- build your own split ---- */
+const PLAN = B.map(b => b[1]); let mine = PLAN.slice();
+$('#sliders').innerHTML = B.map((b, k) => '<div class="sl" style="--c:' + b[2] + '"><label for="r' + k + '"><i style="background:' + b[2] + '"></i>' + b[0] + '</label><input type="range" id="r' + k + '" min="0" max="50" step="5" value="' + b[1] + '"><output id="o' + k + '"></output></div>').join('');
+function upd() {
+  const t = mine.reduce((a, b) => a + b, 0);
+  mine.forEach((v, k) => $('#o' + k).textContent = v + '% · €' + v * 12 + 'k');
+  const tt = $('#total'); tt.textContent = t + '%'; tt.classList.toggle('bad', t !== 100);
+  let v = '';
+  if (t > 100) v = 'Over budget by €' + (t - 100) * 12 + 'k. Take it from somewhere.';
+  else if (t < 100) v = '€' + (100 - t) * 12 + 'k left to spend.';
+  else if (mine.every((x, k) => x === PLAN[k])) v = 'This is the plan we presented after the feedback.';
+  else if (mine[2] < 10) v = 'Careful: with retail under 10%, a brand nobody knows can get lost at the shelf.';
+  else if (mine[0] + mine[1] < 35) v = 'With creators and paid social this low, the films may not reach Inès often enough.';
+  else if (mine[4] === 0) v = 'No Fashion Week means no launch moment and no earned press.';
+  else v = 'Balanced. Every stage of the journey still has a channel.';
+  $('#verdict').textContent = v;
+}
+B.forEach((b, k) => $('#r' + k).oninput = e => { mine[k] = +e.target.value; upd(); });
+$('#reset').onclick = () => { mine = PLAN.slice(); mine.forEach((v, k) => $('#r' + k).value = v); upd(); };
+upd();
+if (reduce) growBars();
+
+/* ---- KPI count-up ---- */
+let counted = false;
+function countUp() {
+  if (counted) return; counted = true;
+  $$('.kpi .num').forEach(el => {
+    const to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = performance.now(), dur = reduce ? 1 : 1100;
+    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = pre + Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---- film ---- */
+const film = $('#film'), play = $('#play');
+play.onclick = () => { film.play(); play.style.display = 'none'; };
+film.onclick = () => { if (film.paused) film.play(); else film.pause(); };
+
+/* ---- risks ---- */
+$$('.flip').forEach(f => f.onclick = () => f.classList.toggle('open'));
+
+/* start */
+const m = location.hash.match(/slide-(\d+)/);
+go(m ? +m[1] - 1 : 0, { instant: true });
+})();
+</script>
+</body>
+</html>
