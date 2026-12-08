@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyward Airlines passenger satisfaction | Vaibhav Tiwari</title>
-<meta name="description" content="A three-page Tableau dashboard built for Skyward Airlines' executive committee from 129,880 passenger surveys. emlyon Data Visualization group project.">
+<meta name="description" content="A three-page Tableau dashboard built for Skyward Airlines' executive committee from 129,487 passenger surveys. emlyon Data Visualization group project.">
 <meta property="og:title" content="Who is disappointed, and what should Skyward fix first?">
-<meta property="og:description" content="A live Tableau dashboard built from 129,880 passenger surveys.">
+<meta property="og:description" content="A live Tableau dashboard built from 129,487 passenger surveys.">
 <meta property="og:image" content="img/dashboard-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,9 +40,9 @@ a{color:inherit}
 .card{margin:-100px auto 0;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(8,53,83,.22);overflow:hidden}
 .stage{position:relative;aspect-ratio:1600/900;background:#F4F8FB;overflow:hidden}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:opacity .5s}
-.viz{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;opacity:0;transition:opacity .5s}
+.viz{position:absolute;left:0;top:0;width:1600px;height:940px;transform-origin:0 0;opacity:0;transition:opacity .5s}
 .viz.ready{opacity:1}
-.viz tableau-viz{display:block;width:1600px;height:900px}
+.viz tableau-viz{display:block;width:1600px;height:940px}
 .live{position:absolute;top:14px;right:14px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(8,53,83,.92);color:#fff;font:600 13.5px var(--display);text-decoration:none;box-shadow:0 6px 20px rgba(8,53,83,.25);animation:breathe 2.8s ease-in-out infinite;pointer-events:none}
 .live i{width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2.8s ease-out infinite}
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
@@ -80,7 +80,7 @@ footer a{color:var(--navy);font-weight:600}
       <a class="back" href="../#work">← <span class="full">Vaibhav Tiwari </span>portfolio</a>
     </div>
     <h1>Who is disappointed, and what should Skyward fix first?</h1>
-    <p class="sub">A Tableau dashboard built for the executive committee from 129,880 passenger surveys.</p>
+    <p class="sub">A Tableau dashboard built for the executive committee from 129,487 passenger surveys.</p>
     <div class="tags"><span>Tableau</span><span>Tableau Prep</span><span>Databricks</span><span>Tableau Cloud</span></div>
   </div>
 </header>
@@ -143,7 +143,7 @@ if (matchMedia('(min-width: 900px)').matches) {
   viz.setAttribute('toolbar', 'hidden');
   viz.setAttribute('hide-tabs', '');
   viz.setAttribute('width', '1600');
-  viz.setAttribute('height', '900');
+  viz.setAttribute('height', '940'); // 900 dashboard + Tableau Public footer, cropped by .stage so the viz never scrolls inside
   viz.addEventListener('firstinteractive', () => { vizBox.classList.add('ready'); shot.style.opacity = 0; });
   vizBox.appendChild(viz);
   fit();
