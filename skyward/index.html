@@ -38,22 +38,21 @@ a{color:inherit}
 .tags span{font:500 13.5px var(--display);padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.1);color:#DCE8F2}
 
 .card{margin:-100px auto 0;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(8,53,83,.22);overflow:hidden}
-.tabs{display:flex;border-bottom:1px solid var(--line)}
-.tab{flex:1;background:none;border:0;cursor:pointer;padding:17px 10px;font:600 15px var(--display);color:var(--muted);transition:color .2s,box-shadow .2s}
-.tab[aria-selected="true"]{color:var(--navy);box-shadow:inset 0 -3px 0 var(--navy)}
-.tab:hover{color:var(--navy)}
 .stage{position:relative;aspect-ratio:1600/900;background:#F4F8FB;overflow:hidden}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;transition:opacity .5s}
 .viz{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;opacity:0;transition:opacity .5s}
 .viz.ready{opacity:1}
 .viz tableau-viz{display:block;width:1600px;height:900px}
-.status{position:absolute;right:14px;bottom:14px;font:500 13px var(--display);color:var(--muted);background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
-.under{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;font-size:14.5px;color:var(--muted);border-top:1px solid var(--line)}
-.under a{color:var(--navy);font:600 14.5px var(--display);text-decoration:none}
-.under a:hover{text-decoration:underline}
-@media (max-width:640px){.back .full{display:none}.tab{font-size:13.5px;padding:14px 6px}.card{border-radius:14px}}
+.live{position:absolute;top:14px;right:14px;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(8,53,83,.92);color:#fff;font:600 13.5px var(--display);text-decoration:none;box-shadow:0 6px 20px rgba(8,53,83,.25);animation:breathe 2.8s ease-in-out infinite;pointer-events:none}
+.live i{width:9px;height:9px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2.8s ease-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%,100%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
+@media (max-width:640px){.back .full{display:none}.card{border-radius:14px}.live{top:8px;right:8px;font-size:12px;padding:5px 11px 5px 9px}}
 
-section{padding:64px 0 0}
+.open{text-align:right;margin:14px 4px 0;font:600 14.5px var(--display)}
+.open a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(8,53,83,.3)}
+.open a:hover{border-color:var(--navy)}
+section{padding:56px 0 0}
 h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}
 .find{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .find div{background:#fff;border-radius:14px;padding:22px;border-left:4px solid var(--blue)}
@@ -69,7 +68,7 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:20px}
 @media (max-width:560px){.find,.pipe{grid-template-columns:1fr}}
 footer{text-align:center;padding:70px 0 60px;color:var(--muted);font-size:14.5px}
 footer a{color:var(--navy);font-weight:600}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -88,23 +87,13 @@ footer a{color:var(--navy);font-weight:600}
 
 <main class="wrap">
   <div class="card" id="dashboard">
-    <div class="tabs" role="tablist" aria-label="Dashboard pages">
-      <button class="tab" role="tab" aria-selected="true" data-i="0">Overall satisfaction</button>
-      <button class="tab" role="tab" aria-selected="false" data-i="1" tabindex="-1">Service rating</button>
-      <button class="tab" role="tab" aria-selected="false" data-i="2" tabindex="-1">Dissatisfied passengers</button>
-    </div>
     <div class="stage" id="stage">
       <img src="img/dashboard-1.webp" alt="Overall satisfaction page of the Tableau dashboard: 43.4% satisfied, 47.8% of returning customers satisfied, 15.1 minute average arrival delay, 77.2% on time, strongest driver Online Boarding">
-      <img src="img/dashboard-2.webp" alt="Service rating page of the Tableau dashboard: average rating 3.28 out of 5, in-flight wifi lowest at 2.81" hidden>
-      <img src="img/dashboard-3.webp" alt="Dissatisfied passengers page of the Tableau dashboard: 73,452 passengers not satisfied, 81.2% of Economy passengers not satisfied" hidden>
       <div class="viz" id="viz"></div>
-      <span class="status" id="status" hidden>Loading the live dashboard…</span>
-    </div>
-    <div class="under">
-      <span id="hint">Live dashboard: use the sidebar and the filters just like in Tableau.</span>
-      <a href="https://public.tableau.com/views/SkywardAirlineassignement-Group2/Overallsatisfaction" target="_blank" rel="noopener">Open full screen on Tableau Public ↗</a>
+      <span class="live" aria-hidden="true"><i></i>Live dashboard</span>
     </div>
   </div>
+  <p class="open"><a href="https://public.tableau.com/views/SkywardAirlineassignement-Group2/Overallsatisfaction" target="_blank" rel="noopener">Open on Tableau Public ↗</a></p>
 
   <section>
     <h2>What the dashboard shows</h2>
@@ -135,64 +124,29 @@ footer a{color:var(--navy);font-weight:600}
 
 <script>
 const VIZ = 'https://public.tableau.com/views/SkywardAirlineassignement-Group2/Overallsatisfaction';
-const SHEETS = ['Overall satisfaction', 'Service rating', 'Dissatisfied passengers'];
 const stage = document.getElementById('stage'), vizBox = document.getElementById('viz');
-const imgs = [...stage.querySelectorAll('img')], tabs = [...document.querySelectorAll('.tab')];
-const status = document.getElementById('status'), hint = document.getElementById('hint');
-let viz = null, live = false, current = 0;
-
-function mark(i){
-  current = i;
-  tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-  if (!live) imgs.forEach((im, k) => im.hidden = k !== i);
-}
-function go(i){
-  mark(i);
-  if (live && viz) viz.workbook.activateSheetAsync(SHEETS[i]).catch(() => {});
-}
-tabs.forEach((t, i) => {
-  t.addEventListener('click', () => go(i));
-  t.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-    tabs[n].focus(); go(n);
-  });
-});
+const shot = stage.querySelector('img');
 
 // Scale the fixed 1600 x 900 dashboard down to the card width
 function fit(){ vizBox.style.transform = 'scale(' + (stage.clientWidth / 1600) + ')'; }
 addEventListener('resize', fit);
 
-// Live embed on screens wide enough to use it; phones keep the screenshots
-const wide = matchMedia('(min-width: 900px)').matches;
-if (!wide) hint.textContent = 'Screenshots of the dashboard. Open it on Tableau Public to click and filter.';
-if (wide) {
-  status.hidden = false;
+// Live embed on screens wide enough to use it; phones keep the screenshot,
+// and there the badge links to Tableau Public
+if (matchMedia('(min-width: 900px)').matches) {
   const s = document.createElement('script');
   s.type = 'module';
   s.src = 'https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
-  s.onerror = () => { status.hidden = true; };
   document.head.appendChild(s);
-  viz = document.createElement('tableau-viz');
+  const viz = document.createElement('tableau-viz');
   viz.setAttribute('src', VIZ);
   viz.setAttribute('toolbar', 'hidden');
   viz.setAttribute('hide-tabs', '');
   viz.setAttribute('width', '1600');
   viz.setAttribute('height', '900');
-  viz.addEventListener('firstinteractive', () => {
-    live = true; vizBox.classList.add('ready'); status.hidden = true;
-    imgs.forEach(im => im.hidden = true);
-    if (current) viz.workbook.activateSheetAsync(SHEETS[current]).catch(() => {});
-  });
-  // keep the tabs in step when someone uses the dashboard's own sidebar
-  viz.addEventListener('tabswitched', e => {
-    const i = SHEETS.indexOf(e.detail && e.detail.newSheetName);
-    if (i > -1) mark(i);
-  });
+  viz.addEventListener('firstinteractive', () => { vizBox.classList.add('ready'); shot.style.opacity = 0; });
   vizBox.appendChild(viz);
   fit();
-  // if the live version has not loaded after 20 s, keep the screenshots
-  setTimeout(() => { if (!live) status.hidden = true; }, 20000);
 }
 </script>
 </body>
