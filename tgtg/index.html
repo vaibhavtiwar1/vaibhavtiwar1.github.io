@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Too Good To Go keep growing? | Vaibhav Tiwari</title>
+<meta name="description" content="A systems thinking analysis of Too Good To Go: growth loops, limits to growth and four strategic moves, with an interactive loop diagram and what-if simulator.">
+<meta property="og:title" content="Can Too Good To Go keep growing?">
+<meta property="og:description" content="Growth loops and limits in Europe's surplus food resale market, explored interactively.">
+<meta property="og:image" content="deck/slide-2.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0B4F4A;--deep:#14322E;--mid:#13625B;--cream:#F6F3EA;--mint:#7FD8BE;--orange:#F08A5D;
+  --soft:#CFE5DF;--line:rgba(246,243,234,.14);--ink:#14322E;--grey:#8FA19C;
+  --display:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+
+.bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:600 15px var(--display)}
+.bar a{text-decoration:none}
+.bar .all{border:1px solid rgba(246,243,234,.3);padding:8px 16px;border-radius:999px;transition:background .2s}
+.bar .all:hover{background:rgba(246,243,234,.1)}
+
+.hero{padding:40px 0 10px}
+.k{color:var(--mint);font:600 14px var(--display);margin-bottom:12px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);max-width:820px}
+.hero .sub{color:var(--soft);font-size:clamp(16px,1.7vw,19px);margin-top:16px;max-width:660px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.stats div{background:var(--mid);border-radius:14px;padding:18px 20px}
+.stats b{display:block;font:700 clamp(28px,3.2vw,38px)/1.1 var(--display);color:var(--mint);letter-spacing:-.02em}
+.stats span{font-size:14.5px;color:var(--soft)}
+.src{font-size:12.5px;color:rgba(207,229,223,.7);margin-top:10px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}}
+
+section{padding:72px 0 0}
+h2{font-size:clamp(26px,3.2vw,36px)}
+.lead{color:var(--soft);margin:10px 0 22px;max-width:680px}
+.panel{background:var(--cream);color:var(--ink);border-radius:18px;padding:22px}
+.note{font-size:13px;color:#5F7570;margin-top:14px}
+
+/* loop diagram */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{border:0;cursor:pointer;font:600 13.5px var(--display);padding:8px 13px;border-radius:999px;background:#E6EEE9;color:var(--ink);transition:background .2s,color .2s}
+.chip:hover{background:#D5E3DC}
+.chip[aria-pressed="true"]{background:var(--deep);color:var(--mint)}
+.chip.b{box-shadow:inset 0 0 0 1.5px rgba(240,138,93,.5)}
+.cldwrap{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:center}
+@media (max-width:900px){.cldwrap{grid-template-columns:1fr}}
+.cld{width:100%;height:auto;display:block;overflow:visible}
+.cld .e path{fill:none;stroke:#7E918C;stroke-width:1.8;transition:stroke .3s,stroke-width .3s,opacity .3s}
+.cld .e text{font:700 15px var(--display);fill:#7E918C;transition:fill .3s,opacity .3s}
+.cld .flow{stroke:#7E918C;stroke-width:5;fill:none;transition:stroke .3s,opacity .3s}
+.cld .n text{font:500 13.5px var(--body);fill:var(--ink);text-anchor:middle;transition:opacity .3s,font-weight .3s}
+.cld .n rect{fill:#fff;stroke:var(--ink);stroke-width:1.5;transition:stroke .3s,opacity .3s}
+.cld .n .policy{font-style:italic;fill:#5F7570}
+.cld .valve{fill:var(--cream);stroke:#7E918C;stroke-width:1.5}
+.cld .lp circle{fill:var(--cream);stroke:#9FB0AB;stroke-width:1.5;cursor:pointer;transition:stroke .3s,fill .3s}
+.cld .lp text{font:700 13px var(--display);fill:#5F7570;text-anchor:middle;pointer-events:none}
+.cld.sel .e path,.cld.sel .e text,.cld.sel .flow{opacity:.18}
+.cld.sel .e.on path{opacity:1;stroke:var(--orange);stroke-width:3}
+.cld.sel .e.on text{opacity:1;fill:var(--orange)}
+.cld.sel .flow.on{opacity:1;stroke:var(--orange)}
+.cld.sel .n text{opacity:.35}
+.cld.sel .n.on text{opacity:1;font-weight:700}
+.cld.sel .n rect{opacity:.45}
+.cld.sel .n.on rect{opacity:1;stroke:var(--orange);stroke-width:2.5}
+.cld .lp.on circle{stroke:var(--orange);fill:#FDEDE4;stroke-width:2.5}
+.cld .lp.on text{fill:var(--orange)}
+.expl{background:var(--deep);color:var(--cream);border-radius:14px;padding:20px;min-height:220px}
+.expl .lt{font:700 12.5px var(--display);letter-spacing:.06em;color:var(--mint)}
+.expl h3{font-size:22px;margin:8px 0 10px}
+.expl p{font-size:15px;color:#DCE8E3}
+.expl .path{margin-top:12px;font-size:13px;color:var(--mint)}
+
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.swipe{display:none;font-size:12.5px;color:#5F7570;margin-top:4px}
+@media (max-width:640px){.scrollx .cld{min-width:760px}.scrollx .sankey{min-width:620px}.scrollx #chartSvg{min-width:560px}.swipe{display:block}.panel{padding:16px}}
+/* simulator */
+.sim{display:grid;grid-template-columns:320px 1fr;gap:26px}
+@media (max-width:900px){.sim{grid-template-columns:1fr}}
+.ctl{display:grid;gap:16px;align-content:start}
+.ctl label{display:block;font:600 14.5px var(--display)}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl output{font:700 14px var(--display);color:var(--mid)}
+.ctl small{display:block;font-size:12.5px;color:#5F7570;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--mid);margin:6px 0 0}
+.reset{justify-self:start;border:1px solid #B9C9C3;background:#fff;border-radius:999px;padding:7px 14px;font:600 13.5px var(--display);cursor:pointer}
+.reset:hover{background:#EEF4F1}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid line{stroke:#E2DDCF}
+.chart .ax text{font:500 12px var(--body);fill:#5F7570}
+.chart .base{stroke:#9FB0AB}
+.chart .ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .u{stroke:var(--mid)}
+.chart .p{stroke:var(--orange);stroke-dasharray:7 5}
+.chart .ref{fill:none;stroke:#B9C9C3;stroke-width:1.5;stroke-dasharray:2 4}
+.chart .lab{font:700 13px var(--display)}
+.chart .cross{stroke:#14322E;stroke-width:1;opacity:0}
+.chart .dot{opacity:0}
+.tip{position:absolute;pointer-events:none;background:var(--deep);color:var(--cream);border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.45;opacity:0;transition:opacity .12s;white-space:nowrap}
+.tip b{font-family:var(--display)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpis div{background:#EEF4F1;border-radius:12px;padding:12px 14px}
+.kpis b{display:block;font:700 22px var(--display);color:var(--ink)}
+.kpis span{display:block;font-size:12.5px;color:#5F7570}
+.kpis .d{font:600 12.5px var(--display)}
+.up{color:#1D7A55}.down{color:#C2552B}
+.legend{display:flex;gap:16px;font-size:13px;color:#5F7570;margin-bottom:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--mid);vertical-align:middle;margin-right:6px}
+.legend i.p{border-top:3px dashed var(--orange)}
+.legend i.r{border-top:2px dotted #9FB0AB}
+
+/* surplus flow */
+.flowwrap{display:grid;grid-template-columns:1fr 280px;gap:22px;align-items:center}
+@media (max-width:900px){.flowwrap{grid-template-columns:1fr}}
+.sankey{width:100%;height:auto;display:block}
+.sankey .band{opacity:.85;transition:d .4s}
+.sankey .ant{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:3 14;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-34}}
+.sankey text{font:500 13.5px var(--body);fill:var(--ink)}
+.sankey .v{font:700 13.5px var(--display)}
+.sankey .srcl{font:700 14px var(--display);fill:var(--ink)}
+
+/* strategy */
+.moves{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:760px){.moves{grid-template-columns:1fr}}
+.move{background:var(--cream);color:var(--ink);border-radius:16px;padding:20px;display:grid;gap:10px;align-content:start}
+.move .num{width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--mint);display:grid;place-items:center;font:700 15px var(--display)}
+.move h3{font-size:20px}
+.move p{font-size:15px;color:#33504B}
+.eff{display:flex;flex-wrap:wrap;gap:6px}
+.eff button{border:0;cursor:pointer;background:#E6EEE9;border-radius:999px;padding:5px 11px;font:600 12.5px var(--display)}
+.eff button:hover{background:#D5E3DC}
+.try{justify-self:start;border:0;cursor:pointer;background:var(--deep);color:var(--mint);border-radius:999px;padding:9px 15px;font:600 14px var(--display);transition:transform .2s}
+.try:hover{transform:translateY(-1px)}
+.verdict{margin-top:18px;background:var(--orange);color:#2A140A;border-radius:14px;padding:18px 20px;font:600 16.5px/1.45 var(--display)}
+.verdict span{display:block;font:700 12.5px var(--display);letter-spacing:.06em;margin-bottom:4px;opacity:.8}
+
+/* deck */
+.deck{position:relative;border-radius:14px;overflow:hidden;background:var(--deep);outline:none}
+.deck:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.slides{aspect-ratio:16/9;position:relative}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.slides img[hidden]{display:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(20,50,46,.9);color:var(--mint);transition:opacity .2s}
+.nav:disabled{opacity:0;pointer-events:none}
+.prev{left:14px}.next{right:14px}
+.deckbar{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(246,243,234,.3)}
+.dots button[aria-current="true"]{background:var(--mint);width:22px;border-radius:999px}
+.count{font:600 14px var(--display);color:var(--soft)}
+.dl{margin-left:auto;font:600 14.5px var(--display);text-decoration:none;border-bottom:1px solid rgba(246,243,234,.4)}
+.dl:hover{border-color:var(--cream)}
+@media (max-width:640px){.nav{display:none}.dl{margin-left:0;width:100%}}
+
+footer{text-align:center;padding:80px 0 60px;color:var(--soft);font-size:14.5px}
+footer a{color:var(--cream);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="bar">
+    <a href="../">← Vaibhav Tiwari</a>
+    <a class="all" href="../#work">All projects</a>
+  </div>
+
+  <header class="hero">
+    <p class="k">Systems thinking · emlyon business school · team of 5</p>
+    <h1>Can Too Good To Go keep growing?</h1>
+    <p class="sub">Growth loops and limits in Europe's surplus food resale market. We modelled them in Vensim; here you can click through the loops and try the strategy yourself.</p>
+    <div class="stats">
+      <div><b>157m</b><span>meals saved in 2025</span></div>
+      <div><b>120m+</b><span>registered users</span></div>
+      <div><b>200k+</b><span>active partners in 20 countries</span></div>
+    </div>
+    <p class="src">Sources: Too Good To Go Impact Report press release (Jun 2026); RetailDetail (Jun 2026).</p>
+  </header>
+
+  <!-- 1. loop diagram -->
+  <section id="loops">
+    <h2>How Too Good To Go grows, and what pushes back</h2>
+    <p class="lead">Users and partners pull each other in, while crowding, saturation and retailers push back. Pick a loop to trace it through the system.</p>
+    <div class="panel">
+      <div class="chips" id="chips" role="group" aria-label="Loops"></div>
+      <div class="cldwrap">
+        <div class="scrollx"><svg class="cld" id="cld" viewBox="0 0 1000 600" role="img" aria-label="Causal loop diagram of Too Good To Go's growth"></svg><p class="swipe">Swipe to see the whole diagram →</p></div>
+        <div class="expl" id="expl" aria-live="polite"></div>
+      </div>
+      <p class="note">R = reinforcing loop, B = balancing loop. Our group model (Vensim), redrawn in Business Dynamics notation (Sterman, 2000).</p>
+    </div>
+  </section>
+
+  <!-- 2. simulator -->
+  <section id="sim">
+    <h2>What if? Try the levers</h2>
+    <p class="lead">A simplified model built from the loops above. Move a lever and watch active users and partners over ten years.</p>
+    <div class="panel">
+      <div class="sim">
+        <div class="ctl" id="ctl">
+          <div><div class="row"><label for="price">Price of a bag</label><output id="o-price"></output></div><input id="price" type="range" min="0.25" max="0.5" step="0.01" value="0.33"><small>Share of retail value. Today's rule: one third.</small></div>
+          <div><div class="row"><label for="push">Partner recruitment in each city</label><output id="o-push"></output></div><input id="push" type="range" min="0.5" max="2" step="0.1" value="1"><small>How hard Too Good To Go fills each city with stores.</small></div>
+          <div><div class="row"><label for="insrc">Retailer in-sourcing</label><output id="o-insrc"></output></div><input id="insrc" type="range" min="0" max="1" step="0.05" value="0.3"><small>Chains leaving to run their own scheme (loop B4).</small></div>
+          <div><div class="row"><label for="prev">Surplus prevention by year 10</label><output id="o-prev"></output></div><input id="prev" type="range" min="0" max="0.5" step="0.05" value="0.2"><small>Less surplus as stores waste less (EU 2030 targets).</small></div>
+          <div><div class="row"><label for="extra">New surplus sources by year 10</label><output id="o-extra"></output></div><input id="extra" type="range" min="0" max="0.4" step="0.05" value="0"><small>Parcels, non-food and other sources beyond retail.</small></div>
+          <button class="reset" id="reset" type="button">Reset to today</button>
+        </div>
+        <div>
+          <div class="legend"><span><i></i>Active users</span><span><i class="p"></i>Active partners</span><span><i class="r"></i>Today's settings</span></div>
+          <div class="chart" id="chart">
+            <div class="scrollx"><svg id="chartSvg" viewBox="0 0 640 330" role="img" aria-label="Active users and partners over ten years"></svg></div>
+            <div class="tip" id="tip"></div>
+          </div>
+          <div class="kpis">
+            <div><b id="k-u"></b><span>users after 10 years</span><span class="d" id="d-u"></span></div>
+            <div><b id="k-p"></b><span>partners after 10 years</span><span class="d" id="d-p"></span></div>
+            <div><b id="k-s"></b><span>searches that find bags sold out</span><span class="d" id="d-s"></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Illustrative model, not a forecast: a simplified version of our loops with assumed parameters, not our Vensim equations and not calibrated to Too Good To Go's data. Values are a share of the potential market (users) and of potential partner stores (partners).</p>
+    </div>
+  </section>
+
+  <!-- 3. surplus flow -->
+  <section id="surplus">
+    <h2>What stops the growth: one shrinking stock of surplus</h2>
+    <p class="lead">Every channel draws on the same surplus at the store. If prevention works, there is less of it for everyone, Too Good To Go included.</p>
+    <div class="panel">
+      <div class="flowwrap">
+        <div class="scrollx"><svg class="sankey" id="sankey" viewBox="0 0 720 370" role="img" aria-label="Where store surplus goes"></svg></div>
+        <div class="ctl">
+          <div><div class="row"><label for="fprev">Surplus prevention</label><output id="o-fprev"></output></div><input id="fprev" type="range" min="0" max="0.5" step="0.05" value="0"><small>Stores order better and waste less.</small></div>
+          <div class="expl" style="min-height:0"><span class="lt">TOO GOOD TO GO BAGS</span><h3 id="fbags">100</h3><p>Index of bags available, today = 100. Prevention is the mission, yet it shrinks the bags Too Good To Go can sell.</p></div>
+        </div>
+      </div>
+      <p class="note">Illustrative split of store surplus, not measured data. Channels as in slide 4 of our deck: markdowns, Too Good To Go bags, rival apps and in-house schemes, charities, and waste.</p>
+    </div>
+  </section>
+
+  <!-- 4. strategy -->
+  <section id="moves">
+    <h2>Four moves that make Too Good To Go robust</h2>
+    <p class="lead">Each move strengthens a local loop or weakens a limit. Tap a loop to see it in the diagram, or try the move in the simulator.</p>
+    <div class="moves" id="movesGrid"></div>
+    <div class="verdict"><span>OUR VERDICT</span>Too Good To Go will likely keep its lead, but only diversifying beyond shrinking retail surplus makes it robust.</div>
+  </section>
+
+  <!-- 5. deck -->
+  <section id="deck-sec">
+    <h2>The presentation</h2>
+    <p class="lead">Our ten main slides, with the evidence behind each one.</p>
+    <div class="deck" id="deck" tabindex="0" aria-roledescription="slide viewer" aria-label="Presentation, 10 slides">
+      <div class="slides" id="slides"></div>
+      <button class="nav prev" id="prevS" aria-label="Previous slide" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="nav next" id="nextS" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <div class="deckbar">
+      <div class="dots" id="dots"></div>
+      <span class="count" id="count">1 / 10</span>
+      <a class="dl" href="deck/Too-Good-To-Go-presentation.pdf" download>Download the deck (PDF) ↓</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Group project with Kadidia, Héloïse, Darshan and Diya · Systems Thinking and Sustainability, emlyon business school<br>
+  Student project, not affiliated with Too Good To Go.<br><br>
+  <a href="../#work">← Back to all projects</a>
+</footer>
+
+<script>
+/* ---------- 1. Causal loop diagram ---------- */
+const NODES = {
+  PU:{x:110,y:110,label:'Potential users',box:1},
+  AU:{x:420,y:110,label:'Active users',box:1},
+  ADOPT:{x:265,y:110,label:'User adoption',valve:1},
+  WOM:{x:265,y:28,label:'Word of mouth'},
+  UA:{x:235,y:300,label:'User attractiveness'},
+  BPU:{x:420,y:300,label:'Bags per active user'},
+  BA:{x:560,y:390,label:'Bags available'},
+  BS:{x:745,y:335,label:'Bags sold'},
+  OPP:{x:640,y:200,label:'Orders per partner'},
+  PA:{x:860,y:210,label:'Partner attractiveness'},
+  SM:{x:860,y:120,label:'Store margin per bag',policy:1},
+  SL:{x:900,y:300,label:'Tools, AI and ratings data'},
+  FKS:{x:880,y:420,label:'Funding, key accounts, scope'},
+  AP:{x:560,y:510,label:'Active partners',box:1},
+  RECR:{x:745,y:510,label:'Partner recruitment',valve:1},
+  PP:{x:900,y:510,label:'Potential partners',box:1},
+  RIP:{x:330,y:470,label:'Retailer in-sourcing pressure'}
+};
+// [from, to, sign, loops, path d]
+const EDGES = [
+  ['AU','WOM','+',['R2'],'M420,88 C420,40 360,30 330,30'],
+  ['WOM','ADOPT','+',['R2'],'M210,36 C180,60 230,80 258,98'],
+  ['PU','ADOPT','+',['B1'],'M110,134 C120,180 230,170 260,124'],
+  ['UA','ADOPT','+',['R1','B2','R3'],'M228,284 C215,220 250,160 262,126'],
+  ['AU','OPP','+',['R1'],'M488,104 C560,110 620,150 636,186'],
+  ['OPP','PA','+',['R1','B3'],'M708,200 C760,196 790,200 800,206'],
+  ['PA','RECR','+',['R1','B3','R3'],'M850,226 C830,330 770,420 752,496'],
+  ['AP','OPP','−',['B3'],'M575,488 C600,380 630,290 638,216'],
+  ['AP','BA','+',['R1','R4','B4'],'M545,488 C540,450 548,420 556,404'],
+  ['BA','BPU','+',['R1'],'M520,380 C470,360 440,340 428,316'],
+  ['AU','BPU','−',['B2'],'M420,134 C420,200 420,250 420,284'],
+  ['BPU','UA','+',['R1','B2'],'M352,300 C330,300 315,300 308,300'],
+  ['BA','BS','+',['R4','B4','R3'],'M610,388 C670,380 710,360 728,346'],
+  ['BS','SL','+',['R3'],'M780,330 C810,320 830,312 840,306'],
+  ['SL','PA','+',['R3'],'M900,284 C905,260 895,236 880,224'],
+  ['BS','FKS','+',['R4'],'M770,345 C820,370 845,390 858,406'],
+  ['FKS','RECR','+',['R4'],'M860,434 C820,460 775,480 758,498'],
+  ['BS','RIP','+',['B4'],'M720,345 C600,300 430,360 360,456'],
+  ['RIP','AP','−',['B4'],'M420,480 C460,500 480,506 494,508'],
+  ['SM','PA','+',[],'M860,134 C860,160 860,180 860,196']
+];
+const FLOWS = [ // stock-flow pipes
+  {d:'M175,110 L250,110', loops:['B1']},
+  {d:'M280,110 L360,110', loops:['R1','R2','B1','B2','R3']},
+  {d:'M835,510 L760,510', loops:['R1','B3','R3','R4']},
+  {d:'M730,510 L628,510', loops:['R1','B3','R3','R4']}
+];
+const LOOPS = {
+  R1:{name:'Cross-side network',type:'Reinforcing',x:560,y:270,
+      h:'Users and partners pull each other in',
+      p:'More active users mean more orders per partner, so stores want to join. More partners put more bags on the app, so the app becomes more attractive to users. This loop drives the take-off.'},
+  R2:{name:'Word of mouth',type:'Reinforcing',x:340,y:62,
+      h:'Users bring in more users',
+      p:'Happy users tell friends, and adoption grows with the number of active users. It dominates early on, before the network is dense.'},
+  R3:{name:'Scale and learning',type:'Reinforcing',x:810,y:265,
+      h:'Volume makes the tools better',
+      p:'More bags sold means more data for AI pricing tools and ratings, which makes Too Good To Go more useful for stores.'},
+  R4:{name:'Capital and scope',type:'Reinforcing',x:800,y:440,
+      h:'Growth funds more growth',
+      p:'Sales volume attracts funding and key accounts, and widens scope, which speeds up partner recruitment.'},
+  B1:{name:'Saturation',type:'Balancing',x:170,y:160,
+      h:'The pool of new users runs out',
+      p:'Every adoption leaves fewer potential users. Growth slows as the market fills up.'},
+  B2:{name:'Fewer bags per user',type:'Balancing',x:350,y:220,
+      h:'Users crowd each other out',
+      p:'When users grow faster than supply, more searches end in sold-out bags. The app becomes less attractive and growth slows.'},
+  B3:{name:'Fewer orders per partner',type:'Balancing',x:720,y:290,
+      h:'Partners crowd each other out',
+      p:'When partners grow faster than users, each store sells fewer bags. Joining becomes less worth it, so recruitment slows.'},
+  B4:{name:'Retailer in-sourcing',type:'Balancing',x:470,y:420,
+      h:'Success teaches retailers to do it themselves',
+      p:'The more bags sell, the more big chains see the value and launch their own scheme. Lidl Netherlands left in 2023 for its own bags.'}
+};
+const svgNS = 'http://www.w3.org/2000/svg';
+const cld = document.getElementById('cld');
+function el(tag, attrs, parent){ const e = document.createElementNS(svgNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent||cld).appendChild(e); return e; }
+const defs = el('defs', {});
+[['ag','#7E918C'],['ao','#F08A5D']].forEach(([id,c]) => { const m = el('marker',{id,viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs); el('path',{d:'M0,0 L10,5 L0,10 z',fill:c},m); });
+const gFlow = el('g',{}), gEdges = el('g',{}), gNodes = el('g',{}), gLoops = el('g',{});
+const flowEls = FLOWS.map(f => { const p = el('path',{d:f.d,class:'flow'},gFlow); p.dataset.loops = f.loops.join(' '); return p; });
+const edgeEls = EDGES.map(([a,b,s,loops,d]) => {
+  const g = el('g',{class:'e'},gEdges); g.dataset.loops = loops.join(' '); g.dataset.nodes = a+' '+b;
+  const p = el('path',{d,'marker-end':'url(#ag)'},g);
+  const L = p.getTotalLength ? p.getTotalLength() : 0;
+  const pt = L ? p.getPointAtLength(L*0.72) : {x:0,y:0};
+  const t = el('text',{x:pt.x+8,y:pt.y-6},g); t.textContent = s;
+  return {g,p,loops,a,b};
+});
+// valves on flows
+['ADOPT','RECR'].forEach(k => { const n = NODES[k]; el('path',{d:`M${n.x-14},${n.y-12} L${n.x+14},${n.y+12} L${n.x+14},${n.y-12} L${n.x-14},${n.y+12} z`,class:'valve'},gFlow); });
+const nodeEls = {};
+for (const k in NODES){
+  const n = NODES[k], g = el('g',{class:'n'},gNodes); nodeEls[k] = g;
+  if (n.box){ const w = n.label.length*7.6+24; el('rect',{x:n.x-w/2,y:n.y-21,width:w,height:42,rx:6},g); }
+  const lines = n.label.length > 20 && !n.box ? splitLabel(n.label) : [n.label];
+  lines.forEach((ln,i) => { const t = el('text',{x:n.x,y:n.y+(n.valve?32:5)+(i-(lines.length-1)/2)*16,class:n.policy?'policy':''},g); t.textContent = ln; });
+}
+function splitLabel(s){ const w = s.split(' '); const h = Math.ceil(w.length/2); return [w.slice(0,h).join(' '), w.slice(h).join(' ')]; }
+const loopEls = {};
+for (const k in LOOPS){
+  const L = LOOPS[k], g = el('g',{class:'lp',tabindex:'0',role:'button','aria-label':k+' '+L.name},gLoops); loopEls[k] = g;
+  el('circle',{cx:L.x,cy:L.y,r:19},g); const t = el('text',{x:L.x,y:L.y+5},g); t.textContent = k;
+  g.addEventListener('click', () => pick(k));
+  g.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(k); } });
+}
+const chips = document.getElementById('chips'), expl = document.getElementById('expl');
+const chipEls = {};
+const allChip = document.createElement('button'); allChip.className='chip'; allChip.textContent='All loops'; allChip.setAttribute('aria-pressed','true'); allChip.onclick = () => pick(null); chips.appendChild(allChip);
+for (const k in LOOPS){ const b = document.createElement('button'); b.className = 'chip' + (k[0]==='B'?' b':''); b.textContent = k+' '+LOOPS[k].name; b.setAttribute('aria-pressed','false'); b.onclick = () => pick(k); chips.appendChild(b); chipEls[k] = b; }
+function pick(k){
+  allChip.setAttribute('aria-pressed', String(!k));
+  for (const c in chipEls) chipEls[c].setAttribute('aria-pressed', String(c===k));
+  for (const c in loopEls) loopEls[c].classList.toggle('on', c===k);
+  cld.classList.toggle('sel', !!k);
+  const onNodes = new Set();
+  edgeEls.forEach(e => { const on = !!k && e.loops.includes(k); e.g.classList.toggle('on', on); e.p.setAttribute('marker-end', on?'url(#ao)':'url(#ag)'); if (on){ onNodes.add(e.a); onNodes.add(e.b); } });
+  flowEls.forEach(f => f.classList.toggle('on', !!k && f.dataset.loops.split(' ').includes(k)));
+  if (k){ if (['R1','R2','B1','B2','R3'].includes(k)) { onNodes.add('AU'); onNodes.add('ADOPT'); } if (['R1','B3','R3','R4'].includes(k)) { onNodes.add('AP'); onNodes.add('RECR'); } if (k==='B1') onNodes.add('PU'); }
+  for (const n in nodeEls) nodeEls[n].classList.toggle('on', onNodes.has(n));
+  if (!k){ expl.innerHTML = '<span class="lt">8 LOOPS</span><h3>Four push growth, four hold it back</h3><p>Reinforcing loops (R) make growth feed on itself. Balancing loops (B) slow it down. Which loop dominates changes over time: word of mouth first, then the cross-side network, then crowding and saturation.</p><p class="path">Pick a loop to trace it.</p>'; return; }
+  const L = LOOPS[k];
+  expl.innerHTML = `<span class="lt">${k} · ${L.type.toUpperCase()}</span><h3>${L.h}</h3><p>${L.p}</p>`;
+}
+pick(null);
+
+/* ---------- 2. Simulator ---------- */
+function simulate(o){
+  const T=120; let U=0.002, P=0.01, cum=0; const out=[];
+  for(let t=0;t<=T;t++){
+    const s = Math.max(0.05, 1 - o.prev*(t/T) + o.extra*(t/T));
+    const B = P*s, D = U*1.6;
+    const a = D>0 ? Math.min(1, B/D) : 1;
+    const v = 1 + 1.5*(0.33 - o.price);
+    const UA = Math.pow(a,1.5)*v;
+    const S = Math.min(B, D); cum += S;
+    const learn = 1 + 0.3*Math.min(1, cum/15);
+    const mf = Math.max(0, (o.price-0.12)/(0.33-0.12));
+    const opp = P>0 ? S/(P*s) : 0;
+    const PA = Math.min(2, (0.25 + 0.75*opp) * mf * learn);
+    const cap = 1 + 0.5*Math.min(1, cum/20);
+    out.push({t,U,P,a});
+    const adopt = (0.01 + 0.6*U)*(1-U)*UA*0.09;
+    const churn = U*(0.008 + 0.05*(1-a));
+    const recruit = 0.05*o.push*cap*(1-P)*PA*(P+0.03);
+    const insource = o.insrc*0.012*P*Math.min(1, cum/10);
+    const exit = 0.01*P*Math.max(0, 1-PA);
+    U = Math.min(1, Math.max(0, U + adopt - churn));
+    P = Math.min(1, Math.max(0, P + recruit - insource - exit));
+  }
+  return out;
+}
+const DEF = {price:0.33,push:1,insrc:0.3,prev:0.2,extra:0};
+const IDS = Object.keys(DEF);
+const FMT = {price:v=>Math.round(v*100)+'% of value', push:v=>v.toFixed(1)+'×', insrc:v=>v<0.15?'low':v<0.6?'medium':'high', prev:v=>'−'+Math.round(v*100)+'% surplus', extra:v=>'+'+Math.round(v*100)+'% surplus'};
+const base = simulate(DEF);
+const W=640,H=330,ml=44,mr=112,mt=14,mb=34, pw=W-ml-mr, ph=H-mt-mb;
+const X = t => ml + t/120*pw, Y = v => mt + (1-v)*ph;
+const csvg = document.getElementById('chartSvg');
+function sel(tag,attrs,parent){ const e=document.createElementNS(svgNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||csvg).appendChild(e); return e; }
+const grid = sel('g',{class:'grid'}), ax = sel('g',{class:'ax'});
+[0,.25,.5,.75,1].forEach(v => { sel('line',{x1:ml,x2:ml+pw,y1:Y(v),y2:Y(v)},grid); const t=sel('text',{x:ml-8,y:Y(v)+4,'text-anchor':'end'},ax); t.textContent=Math.round(v*100)+'%'; });
+for (let y=0;y<=10;y+=2){ const t=sel('text',{x:X(y*12),y:H-12,'text-anchor':'middle'},ax); t.textContent = y===0?'Year 0':'Year '+y; }
+sel('line',{x1:ml,x2:ml+pw,y1:Y(0),y2:Y(0),class:'base'});
+const path = (arr,key) => arr.map((d,i)=>(i?'L':'M')+X(d.t).toFixed(1)+','+Y(d[key]).toFixed(1)).join(' ');
+const refU = sel('path',{class:'ref',d:path(base,'U')}), refP = sel('path',{class:'ref',d:path(base,'P')});
+const lnU = sel('path',{class:'ln u'}), lnP = sel('path',{class:'ln p'});
+const labU = sel('text',{class:'lab',fill:'#13625B'}), labP = sel('text',{class:'lab',fill:'#C2552B'});
+const cross = sel('line',{class:'cross',y1:mt,y2:mt+ph});
+const dU = sel('circle',{class:'dot',r:4.5,fill:'#13625B'}), dP = sel('circle',{class:'dot',r:4.5,fill:'#F08A5D'});
+let cur = base;
+function readO(){ const o={}; IDS.forEach(k=>o[k]=parseFloat(document.getElementById(k).value)); return o; }
+function pct(v){ return Math.round(v*100)+'%'; }
+function delta(now, ref, el, invert){ const d = Math.round((now-ref)*100); el.textContent = d===0 ? 'same as today' : (d>0?'+':'')+d+' pts vs today'; el.className = 'd ' + (d===0?'':(d>0)!==!!invert?'up':'down'); }
+function draw(){
+  const o = readO(); IDS.forEach(k => document.getElementById('o-'+k).textContent = FMT[k](o[k]));
+  cur = simulate(o);
+  lnU.setAttribute('d', path(cur,'U')); lnP.setAttribute('d', path(cur,'P'));
+  const e = cur[120], b = base[120];
+  let yu = Y(e.U), yp = Y(e.P); if (Math.abs(yu-yp) < 16){ if (yu<yp){ yu-=8; yp+=8; } else { yu+=8; yp-=8; } }
+  labU.setAttribute('x', X(120)+8); labU.setAttribute('y', yu+4); labU.textContent = 'Users '+pct(e.U);
+  labP.setAttribute('x', X(120)+8); labP.setAttribute('y', yp+4); labP.textContent = 'Partners '+pct(e.P);
+  document.getElementById('k-u').textContent = pct(e.U); delta(e.U,b.U,document.getElementById('d-u'));
+  document.getElementById('k-p').textContent = pct(e.P); delta(e.P,b.P,document.getElementById('d-p'));
+  document.getElementById('k-s').textContent = pct(1-e.a); delta(1-e.a,1-b.a,document.getElementById('d-s'),true);
+}
+IDS.forEach(k => document.getElementById(k).addEventListener('input', draw));
+document.getElementById('reset').onclick = () => setLevers(DEF);
+function setLevers(o){ IDS.forEach(k => { if (k in o) document.getElementById(k).value = o[k]; }); draw(); }
+const chartBox = document.getElementById('chart'), tip = document.getElementById('tip');
+function hover(ev){
+  const r = csvg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+  if (sx < ml || sx > ml+pw){ out(); return; }
+  const t = Math.round((sx-ml)/pw*120), d = cur[t];
+  cross.setAttribute('x1',X(t)); cross.setAttribute('x2',X(t)); cross.style.opacity = .35;
+  dU.setAttribute('cx',X(t)); dU.setAttribute('cy',Y(d.U)); dP.setAttribute('cx',X(t)); dP.setAttribute('cy',Y(d.P)); dU.style.opacity = dP.style.opacity = 1;
+  tip.innerHTML = `<b>Year ${(t/12).toFixed(1)}</b><br>Users ${pct(d.U)} · Partners ${pct(d.P)}`;
+  tip.style.opacity = 1;
+  const px = X(t) * r.width / W, left = px > r.width*0.6 ? px - tip.offsetWidth - 12 : px + 12;
+  tip.style.left = left+'px'; tip.style.top = '8px';
+}
+function out(){ cross.style.opacity = 0; dU.style.opacity = dP.style.opacity = 0; tip.style.opacity = 0; }
+csvg.addEventListener('mousemove', hover); csvg.addEventListener('mouseleave', out);
+csvg.addEventListener('touchmove', e => hover(e.touches[0]), {passive:true}); csvg.addEventListener('touchend', out);
+draw();
+
+/* ---------- 3. Surplus flow ---------- */
+const CH = [ // illustrative split of store surplus
+  {k:'Marked down in store', v:30, c:'#9FB0AB'},
+  {k:'Sold as Too Good To Go bags', v:18, c:'#F08A5D', tg:1},
+  {k:'Rival apps and in-house schemes', v:14, c:'#7FD8BE'},
+  {k:'Donated to charities', v:13, c:'#13625B'},
+  {k:'Discarded as waste', v:25, c:'#5F4B44'}
+];
+const sk = document.getElementById('sankey');
+function sk_el(tag,attrs){ const e=document.createElementNS(svgNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); sk.appendChild(e); return e; }
+const SX0=10, SW=26, TX=470, TW=14, SH=300, top0=40, gap=10;
+const srcRect = sk_el('rect',{x:SX0,width:SW,rx:4,fill:'#14322E'});
+const srcTxt = sk_el('text',{class:'srcl','text-anchor':'start'});
+const bands = CH.map(ch => ({ch, band:sk_el('path',{class:'band',fill:ch.c}), ant:sk_el('path',{class:'ant'}), bar:sk_el('rect',{x:TX,width:TW,rx:3,fill:ch.c}), lab:sk_el('text',{x:TX+TW+10}), val:sk_el('text',{class:'v',x:TX+TW+10})}));
+function drawFlow(){
+  const p = parseFloat(document.getElementById('fprev').value);
+  document.getElementById('o-fprev').textContent = '−'+Math.round(p*100)+'%';
+  const total = 100*(1-p), scale = SH/100, sh = total*scale, sy = top0 + (SH - sh)/2;
+  srcRect.setAttribute('y', sy); srcRect.setAttribute('height', sh);
+  srcTxt.setAttribute('x', SX0); srcTxt.setAttribute('y', sy - 10); srcTxt.textContent = 'Surplus at store: '+Math.round(total);
+  let y0 = sy, ty = top0 - gap*0;
+  const tot = CH.reduce((a,c)=>a+c.v,0);
+  let ty0 = top0;
+  bands.forEach(b => {
+    const h = b.ch.v/tot*sh, th = b.ch.v/tot*SH*(1-p) ;
+    const slot = b.ch.v/tot*(SH - gap*(CH.length-1)) + gap; // fixed slot for labels
+    const tyc = ty0 + (b.ch.v/tot*(SH - gap*(CH.length-1)))/2;
+    const t1 = tyc - th/2;
+    const x1 = SX0+SW, x2 = TX, mx = (x1+x2)/2;
+    b.band.setAttribute('d', `M${x1},${y0} C${mx},${y0} ${mx},${t1} ${x2},${t1} L${x2},${t1+th} C${mx},${t1+th} ${mx},${y0+h} ${x1},${y0+h} Z`);
+    b.ant.setAttribute('d', `M${x1},${y0+h/2} C${mx},${y0+h/2} ${mx},${t1+th/2} ${x2},${t1+th/2}`);
+    b.ant.style.display = h > 6 ? '' : 'none';
+    b.bar.setAttribute('y', t1); b.bar.setAttribute('height', Math.max(th,1));
+    b.lab.setAttribute('y', tyc - 2); b.lab.textContent = b.ch.k;
+    b.val.setAttribute('y', tyc + 15); b.val.textContent = Math.round(b.ch.v*(1-p)); b.val.setAttribute('fill', b.ch.tg ? '#C2552B' : '#14322E');
+    y0 += h; ty0 += slot;
+  });
+  document.getElementById('fbags').textContent = Math.round(100*(1-p));
+}
+document.getElementById('fprev').addEventListener('input', drawFlow);
+drawFlow();
+
+/* ---------- 4. Strategy explorer ---------- */
+const MOVES = [
+  {t:'Density before countries', p:'Fill cities with supply before entering new markets.', eff:[['R1','↑'],['B2','↓']], set:{push:1.8}, cta:'Try more recruitment per city'},
+  {t:"Win stores that can't in-source", p:'Focus on independents, bakeries and restaurants, which cannot run their own scheme.', eff:[['B4','↓']], set:{insrc:0.05}, cta:'Try low in-sourcing'},
+  {t:'Grow surplus beyond retail', p:'Expand Parcels and non-food surplus sources to offset prevention.', eff:[], set:{extra:0.3}, cta:'Try new surplus sources', note:'Offsets surplus prevention (B5)'},
+  {t:'Flexible price rule', p:'Let the one-third discount vary by city, so stores earn more where demand is strong.', eff:[], set:{price:0.4}, cta:'Try a higher price', note:'Partner attractiveness up'}
+];
+const grid4 = document.getElementById('movesGrid');
+MOVES.forEach((m,i) => {
+  const d = document.createElement('article'); d.className = 'move';
+  d.innerHTML = `<span class="num">${i+1}</span><h3>${m.t}</h3><p>${m.p}</p><div class="eff">${m.eff.map(([l,a])=>`<button type="button" data-loop="${l}">${l} ${a} ${LOOPS[l].name}</button>`).join('')}${m.note?`<button type="button" disabled style="cursor:default;opacity:.8">${m.note}</button>`:''}</div><button class="try" type="button">${m.cta} →</button>`;
+  d.querySelectorAll('[data-loop]').forEach(b => b.onclick = () => { pick(b.dataset.loop); document.getElementById('loops').scrollIntoView(); });
+  d.querySelector('.try').onclick = () => { setLevers(Object.assign({}, DEF, m.set)); document.getElementById('sim').scrollIntoView(); };
+  grid4.appendChild(d);
+});
+
+/* ---------- 5. Slide viewer ---------- */
+(() => {
+  const N = 10, box = document.getElementById('slides');
+  for (let k=1;k<=N;k++){ const im = document.createElement('img'); im.src = 'deck/slide-'+k+'.webp'; im.alt = 'Slide '+k+' of '+N; if (k>1){ im.loading = 'lazy'; im.hidden = true; } box.appendChild(im); }
+  const imgs = [...box.children], prev = document.getElementById('prevS'), next = document.getElementById('nextS');
+  const count = document.getElementById('count'), dots = document.getElementById('dots'), deck = document.getElementById('deck');
+  let i = 0;
+  imgs.forEach((_, k) => { const b = document.createElement('button'); b.setAttribute('aria-label','Slide '+(k+1)); b.onclick = () => show(k); dots.appendChild(b); });
+  function show(k){ i = Math.max(0, Math.min(N-1, k)); imgs.forEach((im,j) => im.hidden = j!==i); [...dots.children].forEach((d,j) => d.setAttribute('aria-current', j===i)); prev.disabled = i===0; next.disabled = i===N-1; count.textContent = (i+1)+' / '+N; if (imgs[i+1]) imgs[i+1].loading = 'eager'; }
+  prev.onclick = () => show(i-1); next.onclick = () => show(i+1);
+  deck.addEventListener('keydown', e => { if (e.key==='ArrowRight') show(i+1); if (e.key==='ArrowLeft') show(i-1); });
+  let x0 = null;
+  deck.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+  deck.addEventListener('touchend', e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx<0?1:-1)); x0 = null; });
+  show(0);
+})();
+</script>
+</body>
+</html>
