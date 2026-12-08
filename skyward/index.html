@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyward Airlines passenger satisfaction | Vaibhav Tiwari</title>
+<meta name="description" content="A Tableau dashboard on what drives passenger satisfaction at Skyward Airlines, built from 129,487 survey responses. emlyon Data Visualization group project.">
+<meta property="og:title" content="What makes Skyward passengers happy?">
+<meta property="og:description" content="Three Tableau dashboards, 129,487 survey responses, and four findings for the executive committee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0A0B0E;--ink:#F3F5F8;--muted:#9BA4AF;--faint:#5E6670;
+  --cyan:#7FD8FF;--violet:#B7A6FF;--mint:#8FF0C8;--amber:#FFC97A;--pink:#FF9BC4;
+  --glass:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  --edge:rgba(255,255,255,.15);
+  --display:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0 0 1em}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.35)}
+.chrome-text{background:linear-gradient(100deg,#fff 0%,#a9b1bb 18%,#fff 34%,#6e7681 52%,#e9edf2 70%,#fff 86%,#9aa3ad 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px var(--display);text-decoration:none;cursor:pointer;border:0;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-chrome{color:#0A0B0E;background:linear-gradient(180deg,#fff,#c9d0d8 55%,#eef1f4);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15),0 10px 30px rgba(127,216,255,.18)}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--edge)}
+.btn-glass:hover{background:rgba(255,255,255,.16)}
+
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:999px;width:min(1120px,calc(100% - 28px))}
+.nav .home{font:600 16px var(--display);color:var(--ink);text-decoration:none;margin-right:auto}
+.nav .home span{color:var(--muted);font-weight:500}
+.nav a.lk{color:var(--muted);text-decoration:none;font:500 15px var(--display);padding:8px 10px;border-radius:999px}
+.nav a.lk:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media (max-width:640px){.nav a.lk{display:none}.nav .home span{display:none}}
+
+.hero{position:relative;padding:150px 0 40px;overflow:hidden}
+.orb{position:absolute;right:-120px;top:40px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0%,#dfe4ea 9%,#8d96a1 26%,#3a4048 48%,#16191e 66%,transparent 70%),radial-gradient(circle at 70% 75%,rgba(127,216,255,.35),transparent 45%);opacity:.5;pointer-events:none}
+.hero .for{font:500 15px var(--display);color:var(--muted);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);max-width:14ch}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#d3d8de;max-width:62ch;margin:26px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.meta span{font:500 14px var(--display);color:#d3d8de;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+@media (max-width:760px){.orb{width:340px;height:340px;right:-140px;top:60px;opacity:.2}}
+
+section{padding:60px 0}
+.sec-h{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.sec-p{color:var(--muted);max-width:64ch;margin-bottom:30px}
+
+/* tabs */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;margin-bottom:28px;flex-wrap:wrap}
+.tab{font:600 15.5px var(--display);color:var(--muted);background:transparent;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;transition:background .25s,color .25s}
+.tab[aria-selected="true"]{color:#0A0B0E;background:linear-gradient(180deg,#fff,#c9d0d8 55%,#eef1f4)}
+.tab:not([aria-selected="true"]):hover{color:var(--ink);background:rgba(255,255,255,.07)}
+@media (max-width:640px){.tabs{display:grid;grid-template-columns:1fr;border-radius:22px;width:100%}.tab{border-radius:16px}}
+.panel[hidden]{display:none}
+.panel{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{font:600 15px var(--display);color:var(--cyan);margin-bottom:18px}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:1px;border-radius:24px;overflow:hidden;margin-bottom:22px}
+.kpis div{padding:20px 20px 18px;background:rgba(255,255,255,.04)}
+.kpis b{display:block;font:700 clamp(24px,2.8vw,34px)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:8px}
+.kpis span{font-size:14px;color:var(--muted);line-height:1.4;display:block}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}}
+
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.charts .wide{grid-column:1/-1}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
+.chart{border-radius:24px;padding:24px}
+.chart h3{font:600 16px var(--display);letter-spacing:-.01em;margin-bottom:4px}
+.chart .sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.bars{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(90px,var(--lw,150px)) 1fr 56px;align-items:center;gap:12px;font-size:14.5px;cursor:default;border-radius:8px;padding:2px 0}
+.row .lb{color:#d3d8de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .track{height:14px;position:relative}
+.row .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 4px 4px 0;background:var(--c,var(--cyan));opacity:.85;transition:width 1s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.row .v{font:600 14.5px var(--display);text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.row:hover .fill,.row:focus .fill{opacity:1}
+.row:hover .lb{color:#fff}
+.row.dim .fill{background:#5E6670}
+.axisnote{font-size:13px;color:var(--faint);margin-top:12px}
+.tip{position:fixed;z-index:50;pointer-events:none;padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.4;background:rgba(20,22,27,.95);border:1px solid var(--edge);color:var(--ink);opacity:0;transition:opacity .12s;max-width:260px}
+.tip b{font-family:var(--display)}
+.tip span{color:var(--muted)}
+
+/* live embed */
+.live{border-radius:28px;padding:22px;margin-top:22px}
+.live .ph{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.live .ph .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(127,216,255,.12);color:var(--cyan)}
+.live .ph b{font-family:var(--display);display:block}
+.live .ph p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:640px){.live .ph{grid-template-columns:1fr}}
+.embed{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#fff}
+.embed tableau-viz{display:block;width:100%;height:100%}
+@media (max-width:760px){.embed{display:none}.mobile-note{display:block!important}}
+.mobile-note{display:none;color:var(--muted);font-size:15px;margin:0}
+
+/* findings */
+.finds{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media (max-width:860px){.finds{grid-template-columns:1fr}}
+.find{border-radius:24px;padding:26px;position:relative;overflow:hidden}
+.find .n{font:700 13.5px var(--display);color:var(--c);margin-bottom:10px;display:block}
+.find h3{font-size:clamp(21px,2.3vw,26px);margin-bottom:12px}
+.find p{color:#d3d8de;font-size:16px;margin:0}
+.find .big{font:700 clamp(38px,4.4vw,54px)/1 var(--display);letter-spacing:-.04em;color:var(--c);margin:18px 0 6px;display:block}
+.find .bigl{font-size:14px;color:var(--muted)}
+
+/* build */
+.build{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:24px;overflow:hidden}
+.build div{padding:24px 26px;border-left:1px solid rgba(255,255,255,.08)}
+.build div:first-child{border-left:0}
+.build b{font:600 14px var(--display);color:var(--c);display:block;margin-bottom:8px}
+.build p{margin:0;font-size:15.5px;color:#dfe3e8}
+.build code{font-size:13.5px;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;color:#e9edf2}
+@media (max-width:860px){.build{grid-template-columns:1fr}.build div{border-left:0;border-top:1px solid rgba(255,255,255,.08)}.build div:first-child{border-top:0}}
+
+footer{padding:60px 0 80px;text-align:center}
+footer h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:12px}
+footer p{color:var(--muted);margin-bottom:26px}
+footer .cta{justify-content:center}
+.small{margin-top:40px;font-size:13.5px;color:var(--faint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav glass" aria-label="Page">
+  <a class="home" href="../">Vaibhav Tiwari <span>/ Skyward Airlines</span></a>
+  <a class="lk" href="#dashboard">Dashboard</a>
+  <a class="lk" href="#findings">Findings</a>
+  <a class="lk" href="#build">How it was built</a>
+  <a class="btn btn-glass" href="../#work">All projects</a>
+</nav>
+
+<header class="hero">
+  <div class="orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="for">Tableau project, emlyon Data Visualization, Group 2</p>
+    <h1 class="chrome-text">What makes Skyward passengers happy?</h1>
+    <p class="lead">Fewer than half of Skyward's passengers leave satisfied. We built three Tableau dashboards on 129,487 survey responses to show the executive committee where satisfaction is won, where it is lost, and which services to fix first.</p>
+    <div class="cta">
+      <a class="btn btn-chrome" href="#dashboard">Explore the dashboard</a>
+      <a class="btn btn-glass" href="#findings">Jump to the findings</a>
+    </div>
+    <div class="meta"><span>Tableau</span><span>129,487 passengers</span><span>14 services rated</span><span>3 dashboards, 21 sheets</span><span>Nov 2026</span></div>
+  </div>
+</header>
+
+<main>
+<section id="dashboard">
+  <div class="wrap">
+    <h2 class="sec-h">The dashboard, one question per page</h2>
+    <p class="sec-p">The workbook has three pages, each answering one question for the executive committee. Below are the same views, rebuilt from the workbook's data so you can explore them here. Hover any bar for the detail.</p>
+
+    <div class="tabs glass" role="tablist" aria-label="Dashboard pages">
+      <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Overall satisfaction</button>
+      <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Service rating</button>
+      <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Dissatisfied passengers</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <p class="q">How satisfied are our passengers, and who is happiest?</p>
+      <div class="kpis glass" style="--n:5">
+        <div><b>43.4%</b><span>Satisfied passengers</span></div>
+        <div><b>47.8%</b><span>Returning customers satisfied</span></div>
+        <div><b>15.1 min</b><span>Average arrival delay</span></div>
+        <div><b>77.2%</b><span>On-time arrivals (15 min or less)</span></div>
+        <div><b>Online boarding</b><span>Strongest driver of satisfaction</span></div>
+      </div>
+      <div class="charts">
+        <div class="chart glass"><h3>Satisfied % by seat class</h3><p class="sub">Share of passengers who said they were satisfied</p><div class="bars" data-chart="cls"></div></div>
+        <div class="chart glass"><h3>Satisfied % by travel type</h3><p class="sub">Share of passengers who said they were satisfied</p><div class="bars" data-chart="trv"></div></div>
+        <div class="chart glass wide"><h3>Satisfied % by customer type</h3><p class="sub">Share of passengers who said they were satisfied</p><div class="bars" data-chart="cus"></div></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <p class="q">Which services do passengers rate well, and which hold us back?</p>
+      <div class="kpis glass" style="--n:3">
+        <div><b>3.28 / 5</b><span>Average service rating</span></div>
+        <div><b>In-flight service</b><span>Top-rated service (3.64)</span></div>
+        <div><b>In-flight wifi</b><span>Lowest-rated service (2.81)</span></div>
+      </div>
+      <div class="charts">
+        <div class="chart glass wide"><h3>Average rating by service (1 to 5)</h3><p class="sub">The two lowest-rated services are highlighted</p><div class="bars" data-chart="svc" style="--lw:230px"></div><p class="axisnote">Scale 1 to 5. Blank ratings left out.</p></div>
+        <div class="chart glass"><h3>Satisfied % by arrival delay</h3><p class="sub">Minutes late at arrival</p><div class="bars" data-chart="dly"></div></div>
+        <div class="chart glass"><h3>Satisfied % by flight distance</h3><p class="sub">Distance band</p><div class="bars" data-chart="dst"></div></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <p class="q">Who is disappointed, and where are they sitting?</p>
+      <div class="kpis glass" style="--n:3">
+        <div><b>24.0%</b><span>First-time flyers satisfied</span></div>
+        <div><b>47.8%</b><span>Returning flyers satisfied</span></div>
+        <div><b>73,225</b><span>Passengers not satisfied (56.6%)</span></div>
+      </div>
+      <div class="charts">
+        <div class="chart glass"><h3>Satisfied % by age group</h3><p class="sub">Men and women score almost the same (44.0% vs 42.9%)</p><div class="bars" data-chart="age"></div></div>
+        <div class="chart glass"><h3>Not satisfied: share by seat class</h3><p class="sub">Where the 73,225 unhappy passengers sit</p><div class="bars" data-chart="uns"></div></div>
+        <div class="chart glass wide"><h3>Satisfied % by customer and travel type</h3><p class="sub">Share of passengers who said they were satisfied</p><div class="bars" data-chart="ct" style="--lw:230px"></div></div>
+      </div>
+    </div>
+
+    <div class="live glass" id="live">
+      <div class="ph" id="livePh">
+        <div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg></div>
+        <div><b>Interactive Tableau version</b><p>The original workbook, with its filters for seat class, travel type, customer type and age group, is being published on Tableau Public.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <h2 class="sec-h">Four things the executive committee should know</h2>
+    <p class="sec-p">What the dashboards show, and where the data says to act first.</p>
+    <div class="finds">
+      <article class="find glass" style="--c:var(--cyan)">
+        <span class="n">01 / Seat class</span>
+        <h3>Satisfaction lives in Business class</h3>
+        <p>Business class passengers are satisfied far more often than anyone else. Economy Plus barely beats Economy, so the premium seat is not delivering a premium experience.</p>
+        <span class="big">69% vs 19%</span><span class="bigl">satisfied in Business vs Economy</span>
+      </article>
+      <article class="find glass" style="--c:var(--violet)">
+        <span class="n">02 / Why they fly</span>
+        <h3>Leisure travellers are the unhappiest group</h3>
+        <p>Only one passenger in ten flying for personal reasons is satisfied. Returning business travellers are the loyal core, and first-time flyers lag well behind returning ones.</p>
+        <span class="big">10% vs 71%</span><span class="bigl">personal travellers vs returning business travellers</span>
+      </article>
+      <article class="find glass" style="--c:var(--mint)">
+        <span class="n">03 / What to fix first</span>
+        <h3>Digital touchpoints drive satisfaction</h3>
+        <p>Online boarding has the strongest link to satisfaction (correlation 0.57). In-flight wifi is both the lowest-rated service and the third strongest driver, and online booking is second from the bottom. That makes the digital journey the clearest place to start.</p>
+        <span class="big">2.81 / 5</span><span class="bigl">in-flight wifi rating, the lowest of 14 services</span>
+      </article>
+      <article class="find glass" style="--c:var(--amber)">
+        <span class="n">04 / Delays and distance</span>
+        <h3>Delays hurt, but flight length matters more</h3>
+        <p>Satisfaction drops from 47% for on-time flights to 36% for delays over an hour. Distance moves it much more: the longest flights score more than twice as well as the shortest.</p>
+        <span class="big">77% vs 34%</span><span class="bigl">satisfied on 3,000+ vs under 500 distance band</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2 class="sec-h">How it was built</h2>
+    <p class="sec-p">A group project for the emlyon Data Visualization course. I co-built the dashboards with a teammate and presented the dashboard walkthrough and the "who is disappointed" findings to a mock executive committee.</p>
+    <div class="build glass">
+      <div style="--c:var(--cyan)"><b>Data model</b><p>Two tables joined on passenger ID: 129,487 passenger records, and 1.8 million service ratings reshaped into long format so all 14 services sit in one field and can be ranked and filtered together.</p></div>
+      <div style="--c:var(--violet)"><b>Calculated fields</b><p>Satisfaction %, on-time rate, a <code>CORR()</code> field that finds the strongest driver of satisfaction, a <code>RANK()</code> flag for the two lowest-rated services, and bands for delay, distance and age.</p></div>
+      <div style="--c:var(--mint)"><b>Design</b><p>Three fixed 1600 x 900 pages with a shared sidebar for navigation and four filters (seat class, travel type, customer type, age group), on custom Skyward-branded backgrounds.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2 class="chrome-text">Want to see more?</h2>
+    <p>This is one of twelve projects on the portfolio.</p>
+    <div class="cta">
+      <a class="btn btn-chrome" href="../#work">Back to all projects</a>
+      <a class="btn btn-glass" href="https://www.linkedin.com/in/vaibhav-tiwari-a3b16b217/">Connect on LinkedIn</a>
+    </div>
+    <p class="small">Skyward Airlines is a fictional airline used for a course case. Figures come from the course dataset of 129,487 survey responses.</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* Paste the Tableau Public link here once the workbook is published, e.g.
+   https://public.tableau.com/views/SkywardAirlines/Overallsatisfaction */
+const TABLEAU_PUBLIC_URL = '';
+
+const D = {
+  cls: [['Business',69.4,61990],['Economy Plus',24.6,9380],['Economy',18.8,58117]],
+  trv: [['Business travel',58.4,89445],['Personal travel',10.1,40042]],
+  cus: [['Returning',47.8,105773],['First-time',24.0,23714]],
+  svc: [['In-flight service',3.64],['Baggage handling',3.63],['Seat comfort',3.44],['On-board service',3.38],['Leg room',3.37],['In-flight entertainment',3.36],['Online boarding',3.33],['Check-in service',3.31],['Cleanliness',3.29],['Departure and arrival time',3.22],['Food and drink',3.21],['Gate location',2.98],['Ease of online booking',2.88],['In-flight wifi',2.81]],
+  dly: [['0 min',47.4,72753],['1 to 15',41.2,27176],['16 to 60',35.9,20470],['Over 60',35.6,9088]],
+  dst: [['Under 500',33.6,39965],['500 to 1,499',33.6,50244],['1,500 to 2,999',62.1,28974],['3,000+',77.3,10304]],
+  age: [['Under 25',27.8,24588],['25 to 44',44.3,54604],['45 to 64',54.4,44329],['65+',18.3,5966]],
+  uns: [['Economy',64.5,47215],['Business',25.9,18940],['Economy Plus',9.7,7070]],
+  ct:  [['Returning, business travel',70.6,65930],['First-time, business travel',24.1,23515],['First-time, personal travel',15.1,199],['Returning, personal travel',10.1,39843]]
+};
+const fmt = n => n.toLocaleString('en-US');
+const tip = document.getElementById('tip');
+
+function render(el){
+  const k = el.dataset.chart, rows = D[k], svc = k === 'svc', uns = k === 'uns';
+  const max = svc ? 5 : 100;
+  el.innerHTML = rows.map((r, i) => {
+    const val = svc ? r[1].toFixed(2) : r[1].toFixed(1) + '%';
+    const dim = svc && i < rows.length - 2;
+    const t = svc ? `<b>${r[0]}</b><br>${r[1].toFixed(2)} out of 5`
+      : uns ? `<b>${r[0]}</b><br>${fmt(r[2])} unhappy passengers<br><span>${r[1].toFixed(1)}% of all not satisfied</span>`
+      : `<b>${r[0]}</b><br>${r[1].toFixed(1)}% satisfied<br><span>${fmt(r[2])} passengers</span>`;
+    return `<div class="row${dim ? ' dim' : ''}" tabindex="0" data-tip="${t.replace(/"/g,'&quot;')}" aria-label="${r[0]}: ${val}"><span class="lb">${r[0]}</span><span class="track"><span class="fill" data-w="${(r[1]/max*100).toFixed(1)}"></span></span><span class="v">${val}</span></div>`;
+  }).join('');
+  if (svc) el.querySelectorAll('.row:not(.dim) .fill').forEach(f => f.style.setProperty('--c', 'var(--amber)'));
+  el.querySelectorAll('.row').forEach(row => {
+    const show = e => { tip.innerHTML = row.dataset.tip; tip.style.opacity = 1; move(e, row); };
+    row.addEventListener('mouseenter', show);
+    row.addEventListener('mousemove', e => move(e, row));
+    row.addEventListener('mouseleave', () => tip.style.opacity = 0);
+    row.addEventListener('focus', show);
+    row.addEventListener('blur', () => tip.style.opacity = 0);
+  });
+}
+function move(e, row){
+  let x, y;
+  if (e && e.clientX) { x = e.clientX + 14; y = e.clientY + 14; }
+  else { const r = row.getBoundingClientRect(); x = r.left + 160; y = r.bottom + 6; }
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  if (x + w > innerWidth - 8) x = innerWidth - w - 8;
+  if (y + h > innerHeight - 8) y = y - h - 28;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function grow(panel){
+  requestAnimationFrame(() => panel.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'));
+}
+document.querySelectorAll('[data-chart]').forEach(render);
+
+// grow bars when the dashboard scrolls into view
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { grow(document.querySelector('.panel:not([hidden])')); io.disconnect(); } }), {threshold: .2});
+io.observe(document.getElementById('dashboard'));
+
+// tabs
+const tabs = [...document.querySelectorAll('.tab')];
+function select(t){
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  const p = document.getElementById(t.getAttribute('aria-controls'));
+  p.querySelectorAll('.fill').forEach(f => f.style.width = 0);
+  grow(p);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => select(t));
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); select(n);
+  });
+});
+
+// live Tableau Public embed, switched on by TABLEAU_PUBLIC_URL
+if (TABLEAU_PUBLIC_URL) {
+  const s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+  document.head.appendChild(s);
+  document.getElementById('livePh').innerHTML =
+    '<div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15v-3M12 15V8M16 15v-5"/></svg></div>' +
+    '<div><b>The original Tableau workbook</b><p>Use the sidebar to switch pages and the filters to slice by seat class, travel type, customer type and age group.</p></div>' +
+    '<a class="btn btn-glass" href="' + TABLEAU_PUBLIC_URL + '" target="_blank" rel="noopener">Open full screen</a>';
+  const wrap = document.createElement('div');
+  wrap.style.marginTop = '18px';
+  wrap.innerHTML = '<div class="embed"><tableau-viz src="' + TABLEAU_PUBLIC_URL + '" toolbar="hidden" hide-tabs device="desktop"></tableau-viz></div>' +
+    '<p class="mobile-note">The Tableau workbook is designed for a laptop screen. <a href="' + TABLEAU_PUBLIC_URL + '" target="_blank" rel="noopener">Open it on Tableau Public</a>, or explore the views above.</p>';
+  document.getElementById('live').appendChild(wrap);
+}
+</script>
+</body>
+</html>
