@@ -281,7 +281,6 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:30px}
       <button role="tab" aria-selected="true" aria-controls="d1" id="t1">Budget optimiser</button>
       <button role="tab" aria-selected="false" aria-controls="d2" id="t2">Customer segments</button>
       <button role="tab" aria-selected="false" aria-controls="d3" id="t3">Churn risk</button>
-      <button role="tab" aria-selected="false" aria-controls="d4" id="t4">A/B test calculator</button>
       <button role="tab" aria-selected="false" aria-controls="d5" id="t5">Attribution models</button>
     </div>
 
@@ -357,32 +356,6 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:30px}
             <div class="read" aria-live="polite"><b id="risk">0%</b><span id="riskL">churn risk</span></div>
           </div>
           <p class="driver" id="driver"></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="lab glass" role="tabpanel" id="d4" aria-labelledby="t4" hidden>
-      <div class="lab-grid">
-        <div>
-          <h3>Did the variation really win?</h3>
-          <p class="desc">Enter the results of an A/B test. The calculator gives the lift, the chance that B beats A, and a decision using the same rule as my Maison Alaïa test plan: ship only if the chance to win is at least 95% and the low end of the interval stays positive.</p>
-          <div class="abin">
-            <span></span><b>Visitors</b><b>Conversions</b>
-            <span class="tagA">A · control</span><input id="abNA" type="number" min="1" value="5000" aria-label="Visitors in A"><input id="abCA" type="number" min="0" value="200" aria-label="Conversions in A">
-            <span class="tagB">B · variation</span><input id="abNB" type="number" min="1" value="5000" aria-label="Visitors in B"><input id="abCB" type="number" min="0" value="245" aria-label="Conversions in B">
-          </div>
-          <div class="kpis" aria-live="polite">
-            <div class="kpi"><span>Conversion rate, A vs B</span><strong id="abRates">0%</strong></div>
-            <div class="kpi"><span>Relative lift</span><strong id="abLift">0%</strong></div>
-            <div class="kpi"><span>Chance B beats A</span><strong id="abP">0%</strong></div>
-            <div class="kpi"><span>95% interval of the lift</span><strong id="abCI" style="font-size:20px">0</strong></div>
-          </div>
-          <p class="note">Normal approximation on conversion rates; the sample figures are invented for the demo.</p>
-        </div>
-        <div>
-          <svg class="abviz" id="abViz" viewBox="0 0 400 200" aria-label="Likely conversion rate of A and B"></svg>
-          <div class="axis"><span>Likely conversion rate of each version</span><span id="abAxis"></span></div>
-          <p class="verdict" id="abVerdict" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -863,37 +836,6 @@ document.addEventListener('pointerdown', e => { if (popFor && !pop.contains(e.ta
   const dIO = new IntersectionObserver(es => { on = es[0].isIntersecting; }); dIO.observe(dock);
   if (RM) draw(); else requestAnimationFrame(tick);
 }
-
-/* demo 4: A/B test calculator */
-(() => {
-  const g = id => document.getElementById(id);
-  const phi = z => { const t = 1/(1+0.2316419*Math.abs(z)), d = 0.3989423*Math.exp(-z*z/2); const p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z > 0 ? 1-p : p; };
-  const pct = (x, d=1) => (x*100).toFixed(d) + '%';
-  const svg = g('abViz');
-  function draw(){
-    const nA = Math.max(1, +g('abNA').value||1), cA = Math.min(nA, Math.max(0, +g('abCA').value||0));
-    const nB = Math.max(1, +g('abNB').value||1), cB = Math.min(nB, Math.max(0, +g('abCB').value||0));
-    const pA = cA/nA, pB = cB/nB, sA = Math.sqrt(pA*(1-pA)/nA)||1e-6, sB = Math.sqrt(pB*(1-pB)/nB)||1e-6;
-    const diff = pB-pA, se = Math.sqrt(sA*sA+sB*sB), prob = phi(diff/se);
-    const lo = diff-1.96*se, hi = diff+1.96*se, rel = pA>0 ? diff/pA : 0;
-    g('abRates').textContent = pct(pA,2) + ' vs ' + pct(pB,2);
-    g('abLift').textContent = (rel>=0?'+':'') + pct(rel);
-    g('abP').textContent = pct(prob);
-    g('abCI').textContent = pA>0 ? (lo>=0?'+':'') + pct(lo/pA) + ' to ' + (hi>=0?'+':'') + pct(hi/pA) : 'n/a';
-    const ship = prob >= .95 && lo > 0;
-    const v = g('abVerdict'); v.className = 'verdict ' + (ship ? 'ship' : 'wait');
-    v.textContent = ship ? 'Ship B: at least 95% chance to win and the whole interval is above zero.' : prob <= .05 && hi < 0 ? 'Keep A: B is very likely worse.' : 'Keep testing: the result is not clear enough yet.';
-    const xmin = Math.max(0, Math.min(pA-4*sA, pB-4*sB)), xmax = Math.max(pA+4*sA, pB+4*sB);
-    const X = x => 20 + (x-xmin)/(xmax-xmin)*360, peak = 1/(Math.min(sA,sB)*2.5066);
-    const curve = (p,sd,c) => { let d=''; for (let i=0;i<=120;i++){ const x = xmin+(xmax-xmin)*i/120, y = Math.exp(-((x-p)**2)/(2*sd*sd))/(sd*2.5066); d += (i?'L':'M') + X(x).toFixed(1) + ',' + (178-y/peak*150).toFixed(1); } return '<path d="'+d+' L380,178 L20,178 Z" fill="'+c+'" fill-opacity=".18" stroke="'+c+'" stroke-width="2.5"/>'; };
-    svg.innerHTML = '<line x1="20" x2="380" y1="178" y2="178" stroke="rgba(255,255,255,.2)"/>' + curve(pA,sA,'#B7A6FF') + curve(pB,sB,'#7FD8FF')
-      + '<text x="'+X(pA)+'" y="'+(178-Math.min(1,(1/(sA*2.5066))/peak)*150-8)+'" fill="#B7A6FF" text-anchor="middle" font-size="13" font-weight="600">A</text>'
-      + '<text x="'+X(pB)+'" y="'+(178-Math.min(1,(1/(sB*2.5066))/peak)*150-8)+'" fill="#7FD8FF" text-anchor="middle" font-size="13" font-weight="600">B</text>';
-    g('abAxis').textContent = pct(xmin,1) + ' to ' + pct(xmax,1);
-  }
-  ['abNA','abCA','abNB','abCB'].forEach(id => g(id).addEventListener('input', draw));
-  draw();
-})();
 
 /* demo 5: attribution models */
 (() => {
