@@ -136,19 +136,17 @@ body{position:relative}
 </section>
 
 <style>
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .stat{padding:28px 24px}
 .stat b{display:block;font:700 clamp(44px,5vw,62px)/1 var(--display);letter-spacing:-.04em}
 .stat p{margin:12px 0 0;font-size:15px;color:var(--muted);line-height:1.45}
-@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.stats{grid-template-columns:1fr}}
+@media (max-width:700px){.stats{grid-template-columns:1fr}}
 </style>
 <section class="band" style="padding-top:90px" aria-label="Results">
   <div class="wrap stats">
     <div class="stat glass reveal"><b class="chrome-text" data-count="15" data-pre="+" data-suf="%">+15%</b><p>Lead conversion from my lead scoring model at QuickLaunch</p></div>
     <div class="stat glass reveal"><b class="chrome-text" data-count="40" data-pre="-" data-suf="%">-40%</b><p>Time spent on leadership reporting, with HubSpot and Power BI dashboards</p></div>
     <div class="stat glass reveal"><b class="chrome-text" data-count="92" data-suf="%">92%</b><p>Accuracy of my telecom churn prediction model</p></div>
-    <div class="stat glass reveal"><b class="chrome-text" data-count="12" data-pre="+" data-suf="%">+12%</b><p>Customer retention from a recommendation system built at EY</p></div>
   </div>
 </section>
 
@@ -420,8 +418,8 @@ input[type=range]{width:100%;accent-color:var(--cyan);height:30px}
         <h3>Data Analyst Intern</h3>
         <p class="org">EY, remote</p>
         <ul>
-          <li>Segmented customers into three behavioural groups with Python clustering to support personalised marketing, <b>improving engagement by 10%</b>.</li>
-          <li>Built a collaborative-filtering recommendation system that contributed to a <b>12% gain in customer retention</b>.</li>
+          <li>Segmented 4,067 UK retail customers into <b>3 behavioural groups</b>, with the number of groups chosen by elbow and silhouette analysis, by engineering 15 RFM, behavioural and seasonality features from 541,909 transactions and clustering them with K-Means on 6 principal components.</li>
+          <li>Built a recommendation system that suggests <b>3 best-selling products</b> each customer hasn't bought yet, for all 4,067 customers, by ranking the top sellers within each customer's segment.</li>
         </ul>
       </article>
       <article class="job glass reveal">
