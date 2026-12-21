@@ -183,6 +183,7 @@ html.await .sphere-wrap::before{animation:globeBreath 3.2s ease-in-out infinite}
 .about{font:600 clamp(26px,3.6vw,44px)/1.25 var(--display);letter-spacing:-.02em;max-width:26ch}
 .about .w{color:rgba(243,245,248,.16);transition:color .25s}
 .about .w.on{color:var(--ink)}
+.about .w.em.on,html[data-theme=light] .about .w.em.on{color:#E2001A}
 </style>
 <section class="band" id="about" aria-label="About">
   <div class="wrap">
@@ -580,6 +581,8 @@ $$('.reveal').forEach(el => { if (el.querySelector('[data-count]')) el.querySele
 const about = $('#aboutText');
 about.innerHTML = about.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ');
 const words = $$('.w', about);
+// emlyon business school lights up in emlyon red
+words.forEach((w, i) => { if (/^emlyon$/i.test(w.textContent) && /^business$/i.test(words[i + 1]?.textContent || '') && /^school/i.test(words[i + 2]?.textContent || '')) [w, words[i + 1], words[i + 2]].forEach(x => x.classList.add('em')); });
 const lightWords = () => {
   const r = about.getBoundingClientRect(), vh = innerHeight;
   const p = RM ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
