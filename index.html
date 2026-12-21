@@ -1000,9 +1000,9 @@ drawChurn();
   const n = document.querySelector('.nav'), mq = matchMedia('(min-width:761px)');
   const measure = () => {
     const was = n.classList.contains('big');
-    n.style.transition = 'none'; n.classList.remove('big'); n.style.setProperty('--pw', 'auto');
+    n.classList.add('measuring'); n.classList.remove('big'); n.style.setProperty('--pw', 'auto');
     n.style.setProperty('--pw', n.offsetWidth + 'px');
-    n.classList.toggle('big', was); void n.offsetWidth; n.style.transition = '';
+    n.classList.toggle('big', was); void n.offsetWidth; n.classList.remove('measuring');
   };
   const update = () => n.classList.toggle('big', mq.matches && scrollY < 40);
   measure(); n.style.transition = 'none'; update(); void n.offsetWidth; n.style.transition = '';
@@ -1024,6 +1024,7 @@ html[data-theme=light] .tgl .knob{transform:translateX(0);background:linear-grad
 html[data-theme=light] .tgl .sun{color:#fff}
 html[data-theme=light] .tgl .moon{color:var(--muted)}
 @media (max-width:760px){.tgl{width:56px;height:32px;padding:0 7px}.tgl .knob{width:24px;height:24px;transform:translateX(24px)}.tgl svg{width:14px;height:14px}.nav{gap:5px}}
+.nav.measuring,.nav.measuring *{transition:none!important}
 /* day/night transition layers */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-group(root){animation-duration:1s}
@@ -1057,6 +1058,7 @@ html[data-theme=light] .bar,html[data-theme=light] .tr,html[data-theme=light] .t
 html[data-theme=light] .shelf{background:rgba(255,255,255,.5);border-color:rgba(12,22,32,.10)}
 html[data-theme=light] .canvasbox{background:rgba(255,255,255,.55)}
 html[data-theme=light] .about .w{color:rgba(12,22,32,.16)}
+html[data-theme=light] .about .w.on{color:var(--ink)}
 html[data-theme=light] .tl-fill{background:linear-gradient(180deg,#0C1620,var(--cyan),var(--violet));box-shadow:0 0 12px rgba(10,127,179,.35)}
 html[data-theme=light] .job::before{background:radial-gradient(circle at 35% 30%,#fff,#9aa3ad 60%,#3a4049);box-shadow:0 0 0 4px #EAF3FA}
 html[data-theme=light] .cpop{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(240,246,251,.96));color:var(--ink);box-shadow:0 24px 60px rgba(20,45,70,.18)}
